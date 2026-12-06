@@ -21,6 +21,8 @@
  *   targets        extra CSS selector for targets, in addition to [data-build]
  *   mode           auto (default) | sections — build each section as it scrolls into view
  *   sections       CSS selector for the section groups (default [data-build-section])
+ *   replay         true = in sections mode, rebuild a section every time it re-enters the
+ *                  viewport and deconstruct it when it leaves (default false)
  *   agents         number of cursors, 1–12 (default 6)
  *   names          comma list of cursor names
  *   colors         comma list of cursor colors (hex)
@@ -59,6 +61,7 @@
     targets: String(pick("targets", "")).trim(),
     mode: String(pick("mode", "auto")).toLowerCase(),
     sections: String(pick("sections", "[data-build-section]")).trim(),
+    replay: String(pick("replay", "false")).toLowerCase() === "true",
     agents: clamp(Math.round(number(pick("agents", 6), 6)), 1, 12),
     names: list(pick("names", "")),
     colors: list(pick("colors", "")),
@@ -105,6 +108,8 @@
     return extra ? `[data-build], ${extra}` : "[data-build]";
   })();
   const BUILT = "data-bc-built";
+  const GROUP_BUILT = "data-bc-group-built";
+  const GROUP_BUSY = "data-bc-group-busy";
   const ONCE_KEY = "build-crew:played";
   const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -201,6 +206,7 @@
   let sectionLayer = null;
   let sectionQueue = [];
   let sectionProcessing = false;
+  const sectionVisible = new WeakMap();
   const animations = new Set();
 
   function targetsIn(root) {
@@ -445,21 +451,34 @@
    * selection frames and reveal animations are then used for that group only.
    */
   async function buildSectionGroup(group) {
-    if (group.hasAttribute("data-bc-group-built")) return;
-    group.setAttribute("data-bc-group-built", "");
+    if (group.hasAttribute(GROUP_BUILT) || group.hasAttribute(GROUP_BUSY)) return;
+    group.setAttribute(GROUP_BUSY, "");
 
     const elements = [group, ...targetsIn(group)]
       .filter((element, index, all) => all.indexOf(element) === index)
       .filter((element) => !element.hasAttribute(BUILT));
-    if (!elements.length) return;
+    if (elements.length) {
+      if (!sectionLayer) sectionLayer = createOverlay();
+      const queue = elements
+        .map((element) => ({ element, ...box(element) }))
+        .sort((a, b) => (Math.abs(a.y - b.y) < 24 ? a.x - b.x : a.y - b.y))
+        .map((item) => item.element);
 
-    if (!sectionLayer) sectionLayer = createOverlay();
-    const queue = elements
-      .map((element) => ({ element, ...box(element) }))
-      .sort((a, b) => (Math.abs(a.y - b.y) < 24 ? a.x - b.x : a.y - b.y))
-      .map((item) => item.element);
+      await Promise.all(crew().map((agent, index) => agentLoop(agent, index, queue, sectionLayer)));
+    }
 
-    await Promise.all(crew().map((agent, index) => agentLoop(agent, index, queue, sectionLayer)));
+    group.removeAttribute(GROUP_BUSY);
+    if (cancelled) return;
+    group.setAttribute(GROUP_BUILT, "");
+    // Replay: if the page scrolled the section away while it was being built, take it down.
+    if (config.replay && sectionVisible.get(group) === false) deconstructSectionGroup(group);
+  }
+
+  function deconstructSectionGroup(group) {
+    if (group.hasAttribute(GROUP_BUSY)) return;
+    group.removeAttribute(GROUP_BUILT);
+    group.removeAttribute(BUILT);
+    targetsIn(group).forEach((element) => element.removeAttribute(BUILT));
   }
 
   async function processSectionQueue() {
@@ -469,7 +488,7 @@
       await buildSectionGroup(sectionQueue.shift());
     }
     sectionProcessing = false;
-    if (cancelled || finished) return;
+    if (cancelled || finished || config.replay) return;
     const groups = [...document.querySelectorAll(config.sections)];
     if (groups.every((group) => group.hasAttribute("data-bc-group-built"))) finish();
   }
@@ -483,7 +502,34 @@
 
     if (!("IntersectionObserver" in window)) {
       for (const group of groups) await buildSectionGroup(group);
-      finish();
+      if (!config.replay) finish();
+      return;
+    }
+
+    if (config.replay) {
+      // Build a section when it enters the viewport and take it down again when it
+      // leaves, so scrolling back through the page rebuilds it from scratch.
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const group = entry.target;
+            sectionVisible.set(group, entry.isIntersecting);
+            if (entry.isIntersecting) {
+              if (group.hasAttribute(GROUP_BUILT) || group.hasAttribute(GROUP_BUSY)) continue;
+              if (!sectionQueue.includes(group)) {
+                sectionQueue.push(group);
+                processSectionQueue();
+              }
+            } else {
+              const queued = sectionQueue.indexOf(group);
+              if (queued !== -1) sectionQueue.splice(queued, 1);
+              if (group.hasAttribute(GROUP_BUILT)) deconstructSectionGroup(group);
+            }
+          }
+        },
+        { rootMargin: "0px" },
+      );
+      groups.forEach((group) => observer.observe(group));
       return;
     }
 
@@ -590,7 +636,11 @@
     return;
   }
 
-  safetyTimer = setTimeout(finish, config.safety);
+  // In replay mode a section is shown as soon as it scrolls in and stays under the
+  // observer's control, so the one-shot safety timer would end the effect.
+  if (!(config.mode === "sections" && config.replay)) {
+    safetyTimer = setTimeout(finish, config.safety);
+  }
 
   if (config.start !== "manual") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
