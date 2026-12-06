@@ -1,0 +1,35 @@
+Maya Chen — cybersecurity portfolio (static site)
+=================================================
+
+Upload/unzip the "portfolio" folder into your web root, for example:
+
+  unzip cybersecurity-portfolio.zip -d /var/www/
+  sudo chown -R www-data:www-data /var/www/portfolio
+
+Nginx example (serve the folder directly):
+
+  server {
+      listen 80;
+      server_name example.com www.example.com;
+      root /var/www/portfolio;
+      index index.html;
+
+      location / {
+          try_files $uri $uri/ =404;
+      }
+
+      location ~* \.(woff2|svg|js|css)$ {
+          expires 7d;
+          add_header Cache-Control "public, immutable";
+      }
+  }
+
+Apache: point DocumentRoot at /var/www/portfolio; no .htaccess is required.
+
+Routes:
+  /home/    /blog/    /about/    /blog/<article-slug>/
+  /         redirects to /home/
+
+No runtime, database, build step, CDN or external request is needed.
+To remove the Build Crew intro, delete the build-crew-sections.js script tags
+from the HTML files. Everything else works unchanged.

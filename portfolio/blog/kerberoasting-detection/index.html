@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detecting Kerberoasting when the noise is the point — Maya Chen</title>
+    <meta name="description" content="Most detections chase the request. The stronger signal is often what happens in the ten minutes after it." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Detecting Kerberoasting when the noise is the point — Maya Chen" />
+    <meta property="og:description" content="Most detections chase the request. The stronger signal is often what happens in the ten minutes after it." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Detection</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Jun 27, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>9 min read</span>
+            </div>
+            <h1 class="article-title">Detecting Kerberoasting when the noise is the point</h1>
+            <p class="article-standfirst">Most detections chase the request. The stronger signal is often what happens in the ten minutes after it.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">MC</span>
+              <div class="byline-copy">
+                <strong>Maya Chen</strong>
+                <span>Senior offensive security engineer</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Kerberoasting is old enough to be in every introductory Active Directory course, which is exactly why detection guidance for it is often stuck at the first step. The advice boils down to “alert on lots of service ticket requests”. In a real estate, that rule either drowns in legitimate activity or gets muted after a week. Neither outcome is useful.</p>
+<p>The technique is simple. An authenticated user requests a service ticket for an account with a service principal name. The ticket is encrypted with the service account's password hash, so an attacker who can request it can take it offline and guess the password without touching the domain controller again. The weakness is not the request. It is what happens next: a credential that should be unguessable turns out not to be.</p>
+
+<h2 id="why-the-request-is-noisy">Why the request is noisy</h2>
+<p>Event 4769 is generated constantly. Monitoring tools, backup agents, SharePoint, SQL services, and ordinary applications all request service tickets. Counting requests per user tends to flag the busiest service account in the estate, which is usually the one with a legitimate reason to be busy.</p>
+<p>Filters help, but only if they are grounded in your environment. RC4 encryption is a common signal because modern service tickets should use AES. That is a decent starting point, provided you know where legacy systems still require RC4 and have a plan for them. If you deploy the rule without that conversation, you will learn about those systems during an incident, which is the worst possible time.</p>
+<p>There is also a blind spot. An attacker who already holds a service account's password can request AES tickets and skip the usual heuristic entirely. A detection that only looks for weak encryption is a detection for the least careful attacker.</p>
+
+<h2 id="detect-the-sequence">Detect the sequence, not the event</h2>
+<p>The more durable approach is to correlate the ticket request with behaviour that follows it. Offline cracking takes time. Eventually the attacker uses the recovered password, and that use tends to produce different telemetry: a service account authenticating interactively, a logon from an unfamiliar workstation, or the same account reaching a host it has never touched.</p>
+<div class="callout">
+  <span class="callout__label">Detect the sequence, not the event</span>
+  <p>A single 4769 is a question. A 4769 followed by an unusual logon for that service account is an answer. Build the rule around the pair, and give the second event most of the weight.</p>
+</div>
+<p>In practice I start with inventory. Which accounts have service principal names? Which of those are user accounts rather than managed service accounts? Which have passwords that have not changed in more than a year? That list is usually shorter than people expect, and it turns a vague detection problem into a small hardening programme.</p>
+
+<h2 id="a-rule-that-survives-tuning">A rule that survives tuning</h2>
+<p>A Sigma-style starting point might look like this. It is deliberately conservative: it focuses on RC4 tickets for accounts that should not normally request them, and it excludes a small, explicitly reviewed list of known systems.</p>
+<pre><code>title: RC4 Service Ticket for Unusual Account
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  filter_known:
+    ServiceName|endswith:
+      - '$-LEGACY'
+  condition: selection and not filter_known
+level: medium
+</code></pre>
+<p>The important part is not the syntax. It is that <code>filter_known</code> is finite, documented, and reviewed. A filter that grows every time the rule fires is a rule that has stopped detecting anything.</p>
+
+<h2 id="canaries-and-confirmation">Canaries and confirmation</h2>
+<p>One of the most useful controls I have seen is a deliberately weak canary service account with a long, complex password that nobody knows. It has a service principal name, it looks attractive in a graph, and it generates an alert the moment anyone requests a ticket for it. No legitimate workload touches it, so the signal is clean.</p>
+<blockquote>
+  <p>Do not build a detector that needs to be right about everything. Build one that is right about the few things an attacker cannot avoid.</p>
+  <cite>From a detection engineering workshop</cite>
+</blockquote>
+<p>Finally, confirm before you escalate. Check whether the account owner deployed something new, whether a monitoring agent changed, and whether the source host has a reason to request that ticket. A five-minute confirmation step saves the team from chasing ghosts and keeps the rule trusted. Trust is the scarce resource in detection engineering, not compute.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Active Directory</span>
+              <span class="tag">Kerberos</span>
+              <span class="tag">Sigma</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="author-card__copy">
+              <strong>Maya Chen</strong>
+              <p>
+                Senior offensive security engineer writing about cloud identity, detection, and the work
+                behind the report.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Maya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../identity-attack-paths/">
+              <div class="post-meta">
+                <span class="post-cat">Cloud</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Oct 03, 2026</span>
+              </div>
+              <h3>Mapping identity attack paths without drowning in graphs</h3>
+              <p>A practical way to go from a tangled graph to the paths that actually matter.</p>
+              <div class="post-foot">
+                <span>11 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../threat-intelligence-decisions/">
+              <div class="post-meta">
+                <span class="post-cat">Threat Intel</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 08, 2026</span>
+              </div>
+              <h3>Threat intelligence is a decision, not a feed</h3>
+              <p>Intelligence that earns its place in the room.</p>
+              <div class="post-foot">
+                <span>7 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

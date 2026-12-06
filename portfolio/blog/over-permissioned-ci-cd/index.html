@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The quiet cost of over-permissioned CI/CD — Maya Chen</title>
+    <meta name="description" content="A pipeline with deploy rights is a production credential with a YAML interface. How to scope it without slowing delivery." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The quiet cost of over-permissioned CI/CD — Maya Chen" />
+    <meta property="og:description" content="A pipeline with deploy rights is a production credential with a YAML interface. How to scope it without slowing delivery." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">AppSec</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Nov 12, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>8 min read</span>
+            </div>
+            <h1 class="article-title">The quiet cost of over-permissioned CI/CD</h1>
+            <p class="article-standfirst">A pipeline with deploy rights is a production credential with a YAML interface. How to scope it without slowing delivery.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">MC</span>
+              <div class="byline-copy">
+                <strong>Maya Chen</strong>
+                <span>Senior offensive security engineer</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>I have lost count of the number of times a pipeline has been described as “just automation” during scoping. It is not. A CI/CD system holds credentials that can deploy to production, read source code, and frequently reach the cloud control plane. It is an identity with a YAML interface, and it deserves the same scrutiny as any privileged human account.</p>
+<p>The usual response is to add an approval step. That slows a deployment and changes almost nothing about the credentials the pipeline already holds. If a token can write to production at three in the morning, a click at five to three is not a control. It is theatre.</p>
+
+<h2 id="where-permissions-come-from">Where the permissions come from</h2>
+<p>Over-permissioned pipelines are rarely the result of a decision to be careless. They are the result of a hundred small decisions to remove friction. A role is copied from another repository. A wildcard is added while debugging a failed release and never removed. A long-lived access key is created because federation felt like a next-quarter problem. None of these choices is dramatic on its own. Together they produce an identity that can do far more than its job requires.</p>
+<p>The most common pattern I see is a single deployment role shared across environments. Development, staging, and production all assume the same principal because the workflow template was written once. That means a pull request from a contributor, a compromised developer laptop, or a malicious dependency in a build step can all end up with production write access. The pipeline did not fail; it worked exactly as it was configured.</p>
+<p>There is a second, quieter problem. The people who can edit a workflow file are often a much larger group than the people who can assume the production role directly. If your threat model stops at the role assumption, you miss the path through the repository that leads there.</p>
+
+<h2 id="scope-the-identity">Scope the identity, not the button</h2>
+<p>The fix is not fewer deployments. It is a shorter path from the pipeline to the thing it needs to change. Modern CI systems can exchange a signed, short-lived token for cloud credentials through OIDC. Done properly, this gives you a federated identity whose trust policy is scoped to a specific repository, a specific environment, and, where the platform supports it, a specific branch or tag.</p>
+<pre><code>permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    environment: production
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/github-actions-production
+          aws-region: eu-central-1
+</code></pre>
+<p>The important lines are not the action name. They are <code>environment: production</code> and the trust policy behind that role. The role should accept only the OIDC subject your repository produces for that environment, and it should carry the narrowest set of actions that a deployment actually needs. Plan and apply should be separate principals. Reading secrets should not require write access to the network.</p>
+<p>Short-lived credentials matter for the same reason. A token that expires with the job removes the quiet inventory of reusable secrets that accumulates in CI variables, chat logs, and old branch configurations. It also changes the incident response question from “where has this key been copied?” to “what did this job do while it was alive?”</p>
+
+<h2 id="approvals-and-blast-radius">Approvals and blast radius</h2>
+<p>Approvals still have a place. They capture intent: a human agreed that this particular change should reach production. What they do not do is reduce blast radius. If the credential behind the job is broad, an approval simply authorises the use of that breadth. I have seen teams add two approvers to a pipeline that could delete an entire database. The control was real, and the risk was unchanged.</p>
+<p>A better pattern separates the decision from the permission. Make the common path safe enough that it needs no ceremony, and reserve manual approval for changes that genuinely alter identity, network exposure, or data retention. That is usually a smaller list than people expect.</p>
+<div class="callout">
+  <span class="callout__label">The five-minute test</span>
+  <p>List every credential available to your pipelines. For each one, write down the production actions it permits and how long it remains valid. Then find out who can edit the workflow that uses it. If that chain is longer than the team that owns the system, you have found your first fix.</p>
+</div>
+
+<h2 id="what-to-measure">What to measure</h2>
+<p>“Least privilege” is a direction, not a state you reach once. Pick a handful of numbers and watch them move. Useful ones include the count of long-lived cloud secrets in your CI system, the number of principals with production write access, the proportion of deployments using federated identity, and the time it takes to revoke a pipeline credential when a developer leaves.</p>
+<p>Those numbers are also a good way to talk to leadership without resorting to fear. “We reduced production-capable identities from eighteen to four, and deployments got faster” is a sentence people remember. “We tightened IAM” is not.</p>
+<blockquote>
+  <p>A good pipeline makes the safe path the fastest path.</p>
+  <cite>Note from a recent engagement</cite>
+</blockquote>
+<p>Start with one repository — preferably the one that deploys to the system everyone is afraid to touch. Map the identity, shorten it, remove the long-lived secret, and measure the result. The pattern travels well, and it gives the next repository a template rather than a lecture.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">CI/CD</span>
+              <span class="tag">Cloud</span>
+              <span class="tag">Least privilege</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="author-card__copy">
+              <strong>Maya Chen</strong>
+              <p>
+                Senior offensive security engineer writing about cloud identity, detection, and the work
+                behind the report.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Maya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../identity-attack-paths/">
+              <div class="post-meta">
+                <span class="post-cat">Cloud</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Oct 03, 2026</span>
+              </div>
+              <h3>Mapping identity attack paths without drowning in graphs</h3>
+              <p>A practical way to go from a tangled graph to the paths that actually matter.</p>
+              <div class="post-foot">
+                <span>11 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../penetration-test-report/">
+              <div class="post-meta">
+                <span class="post-cat">Advisory</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Aug 19, 2026</span>
+              </div>
+              <h3>What a penetration test report should actually say</h3>
+              <p>The finding is not the deliverable. A report earns its keep on Monday morning.</p>
+              <div class="post-foot">
+                <span>6 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
