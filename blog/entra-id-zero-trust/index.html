@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zero Trust that people can actually use — Anil Mulagulla</title>
+    <meta name="description" content="Conditional Access is easy to switch on and hard to get right. Start with identity hygiene, then add signals, then enforce." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Zero Trust that people can actually use — Anil Mulagulla" />
+    <meta property="og:description" content="Conditional Access is easy to switch on and hard to get right. Start with identity hygiene, then add signals, then enforce." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Hygiene,Signals,Enforce,Measure"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span class="brand-text">
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Cloud</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Sep 02, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>8 min read</span>
+            </div>
+            <h1 class="article-title">Zero Trust that people can actually use</h1>
+            <p class="article-standfirst">Conditional Access is easy to switch on and hard to get right. Start with identity hygiene, then add signals, then enforce.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div class="byline-copy">
+                <strong>Anil Mulagulla</strong>
+                <span>Cybersecurity Specialist</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Zero Trust is one of those phrases that survives because everyone can agree with it and almost no one can implement it the same way. The diagrams are clean: verify explicitly, use least privilege, assume breach. The difficulty starts when you translate those principles into policies that a real workforce has to pass through every morning.</p>
+<p>Conditional Access is where the translation happens in a Microsoft estate. It is easy to switch on and hard to get right. A policy that blocks too much produces helpdesk tickets and shadow workarounds. A policy that blocks too little is decoration. The useful middle ground is built in stages.</p>
+
+<h2 id="zero-trust-is-an-operating-model">Zero Trust is an operating model</h2>
+<p>Zero Trust is not a licence or a single control. It is a way of deciding access: who is asking, from what device, to what resource, with what risk. Entra ID supplies the identity plane, Conditional Access supplies the decision points, and the organisation supplies the ownership that keeps the policies current.</p>
+<p>That last part is usually the gap. A policy without an owner becomes either permanently permissive or permanently painful. Someone has to review sign-in logs, respond to blocked legitimate users, and retire rules that no longer match how people work.</p>
+
+<h2 id="identity-hygiene-first">Identity hygiene first</h2>
+<p>Before adding signals, clean the identity base. Conditional Access inherits every weakness underneath it. If stale accounts, shared credentials, and unmanaged devices are normal, no policy will compensate for long.</p>
+<ul>
+  <li>Remove or disable inactive accounts and guest identities that no longer have a sponsor.</li>
+  <li>Make sure every privileged role has a named owner and a path to review.</li>
+  <li>Enforce MFA for all users, then move toward phishing-resistant methods such as FIDO2 for administrators.</li>
+  <li>Consolidate SSO applications so access decisions happen in one place rather than several.</li>
+  <li>Check device records in Entra ID and Intune, and retire the ones that no longer exist.</li>
+</ul>
+<p>None of this is glamorous, and all of it changes the quality of every policy that follows. A Conditional Access rule that requires a compliant device is only meaningful if device records are accurate.</p>
+
+<h2 id="signals-before-enforcement">Signals before enforcement</h2>
+<p>The temptation is to start with a strict policy and relax it after complaints. I prefer the opposite: start in report-only mode, collect sign-in logs, and learn what normal looks like. Report-only shows which users would have been blocked without actually blocking them.</p>
+<p>That data turns an argument into a decision. You can see how many sign-ins come from unmanaged devices, how often legacy authentication appears, and which applications would break first. Then you add signals in order of confidence: user risk, sign-in risk, device compliance, location, and application sensitivity.</p>
+<div class="callout">
+  <span class="callout__label">Report-only is not a delay</span>
+  <p>Running a policy in report-only mode is not indecision. It is how you find the exceptions before they find you. Set a review date, read the logs, then enforce with a named owner.</p>
+</div>
+
+<h2 id="break-glass-and-exceptions">Break-glass and exceptions</h2>
+<p>Every Conditional Access design needs a break-glass path. At least two emergency accounts should be excluded from risky policies, protected with strong credentials, monitored, and tested. The exclusion should be narrow and documented, not a permanent hole for convenience.</p>
+<p>Ordinary exceptions need the same discipline. A service account that cannot use MFA, a legacy application that cannot speak modern authentication, a contractor on an unmanaged device — each is a decision with a reason and an end date. Keep them in a register and review them on a schedule. Exceptions that never expire become the architecture.</p>
+
+<h2 id="measure-sign-in-friction">Measure sign-in friction</h2>
+<p>A Zero Trust rollout has two failure modes: too much friction and too little enforcement. Both show up in the sign-in logs. Track successful sign-ins, blocked sign-ins, MFA prompts per user, and helpdesk tickets related to access. A policy that increases friction without reducing risk is worth revisiting.</p>
+<p>It also helps to measure the things users notice. How long does a new starter take to get access? How often does a legitimate user need a second attempt? Those numbers make the case for better device management or stronger authentication far more effectively than a maturity score.</p>
+
+<h2 id="phased-rollout">Phased rollout</h2>
+<p>We rolled out in phases: administrators first, then pilot groups, then the wider workforce. Each phase had a rollback plan and a review before the next one. Administrators went first because they are the highest-value accounts and the best test of whether the break-glass process works.</p>
+<blockquote>
+  <p>Zero Trust is not a wall you build once. It is a set of decisions you keep making as the workforce, the devices, and the threats change.</p>
+  <cite>Notes from the rollout</cite>
+</blockquote>
+<p>The result should not feel like security. It should feel like access that mostly works, with occasional prompts that make sense. If users cannot tell why they were challenged, the policy needs better communication as much as better tuning.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Entra ID</span>
+              <span class="tag">Conditional Access</span>
+              <span class="tag">MFA</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <div class="author-card__copy">
+              <strong>Anil Mulagulla</strong>
+              <p>
+                Cybersecurity specialist writing about Microsoft cloud, endpoint security, vulnerability
+                management, and the work of making controls stick.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Anil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../sccm-intune-co-management/">
+              <div class="post-meta">
+                <span class="post-cat">Endpoint</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Oct 07, 2026</span>
+              </div>
+              <h3>SCCM and Intune co-management without the chaos</h3>
+              <p>Building SCCM from scratch while moving workloads to Intune is a sequencing problem.</p>
+              <div class="post-foot">
+                <span>9 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../defender-xdr-sentinel/">
+              <div class="post-meta">
+                <span class="post-cat">Detection</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jul 14, 2026</span>
+              </div>
+              <h3>From alert fatigue to signal with Defender XDR and Sentinel</h3>
+              <p>More telemetry is not more detection. Tune incidents and measure what changed.</p>
+              <div class="post-foot">
+                <span>9 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
+              <span class="brand-text">
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
+              </span>
+            </a>
+            <p>
+              Microsoft cloud, endpoint security, and vulnerability management — with a focus on controls
+              that hold up in day-to-day operations.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,5 @@
-Maya Chen — cybersecurity portfolio (static site)
-=================================================
+Anil Mulagulla — cybersecurity portfolio (static site)
+======================================================
 
 Upload/unzip the "portfolio" folder into your web root, for example:
 

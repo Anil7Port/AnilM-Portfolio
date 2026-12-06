@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Field notes — Maya Chen</title>
+    <title>Field notes — Anil Mulagulla</title>
     <meta
       name="description"
-      content="Essays and field notes on offensive security, cloud identity, detection engineering, threat intelligence, and the craft of communicating risk."
+      content="Practical notes on Microsoft cloud, endpoint security, vulnerability management, detection, and making security controls stick."
     />
     <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Field notes — Maya Chen" />
+    <meta property="og:title" content="Field notes — Anil Mulagulla" />
     <meta
       property="og:description"
-      content="Essays on offensive security, cloud identity, detection engineering, and the craft of communicating risk."
+      content="Practical notes on Microsoft cloud, endpoint security, vulnerability management, detection, and making security controls stick."
     />
     <meta property="og:locale" content="en_GB" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
@@ -44,11 +44,11 @@
 
     <header class="site-header" data-header data-build-section>
       <div class="wrap header-inner">
-        <a class="brand" href="../home/" aria-label="Maya Chen — home">
-          <span class="brand-mark" aria-hidden="true">MC</span>
+        <a class="brand" href="../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
           <span class="brand-text">
-            <span class="brand-name">Maya Chen</span>
-            <span class="brand-role">Offensive Security</span>
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
           </span>
         </a>
 
@@ -56,7 +56,7 @@
           <a class="nav-link" href="../home/">Home</a>
           <a class="nav-link" href="../blog/" aria-current="page">Field notes</a>
           <a class="nav-link" href="../about/">About</a>
-          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
             Get in touch
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
@@ -86,7 +86,7 @@
           <a class="nav-link" href="../home/">Home</a>
           <a class="nav-link" href="../blog/" aria-current="page">Field notes</a>
           <a class="nav-link" href="../about/">About</a>
-          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
         </nav>
       </div>
     </header>
@@ -94,16 +94,16 @@
     <main id="main">
       <section data-build-section class="page-hero wrap" aria-labelledby="blog-title">
         <div class="page-hero__inner">
-          <p class="eyebrow">Field notes · 2024–2026</p>
-          <h1 class="page-title" id="blog-title">Notes from the edge of the <em>network.</em></h1>
+          <p class="eyebrow">Field notes · 2022–2026</p>
+          <h1 class="page-title" id="blog-title">Notes from the <em>operational side.</em></h1>
           <p class="lead">
-            Essays and field notes on offensive security, cloud identity, detection engineering, and the
-            craft of telling the truth about risk.
+            Practical notes on Microsoft cloud, endpoint security, vulnerability management, and the work
+            of making controls stick.
           </p>
           <div class="page-hero__meta">
             <span>6 notes</span>
-            <span>Updated November 2026</span>
-            <span>Written between engagements</span>
+            <span>Updated December 2026</span>
+            <span>Written between roles</span>
           </div>
         </div>
       </section>
@@ -113,11 +113,10 @@
           <div class="blog-toolbar">
             <div class="filters" role="group" aria-label="Filter notes by category">
               <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-              <button class="filter" type="button" data-filter="appsec" aria-pressed="false">AppSec</button>
               <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
-              <button class="filter" type="button" data-filter="advisory" aria-pressed="false">Advisory</button>
+              <button class="filter" type="button" data-filter="endpoint" aria-pressed="false">Endpoint</button>
+              <button class="filter" type="button" data-filter="vulnerability" aria-pressed="false">Vulnerability</button>
               <button class="filter" type="button" data-filter="detection" aria-pressed="false">Detection</button>
-              <button class="filter" type="button" data-filter="threat-intel" aria-pressed="false">Threat Intel</button>
               <button class="filter" type="button" data-filter="career" aria-pressed="false">Career</button>
             </div>
 
@@ -147,21 +146,21 @@
             <span>Filtered by category and keyword</span>
           </p>
 
-          <a class="featured" href="./over-permissioned-ci-cd/" data-post data-category="appsec">
+          <a class="featured" href="./vulnerability-reduction-program/" data-post data-category="vulnerability">
             <div class="featured__copy">
               <span class="featured__label">Featured note</span>
-              <h2>The quiet cost of over-permissioned CI/CD</h2>
+              <h2>How we cut 40,000 vulnerabilities to 12,000</h2>
               <p>
-                A pipeline with deploy rights is a production credential with a YAML interface. How to
-                scope it without slowing delivery — and why the usual fix is not another approval step.
+                A patch programme is not a scanner report. It is an operating model: ownership, update
+                rings, exception handling, and reporting that keeps it honest.
               </p>
               <div class="tags">
-                <span class="tag">CI/CD</span>
-                <span class="tag">Cloud</span>
-                <span class="tag">Least privilege</span>
+                <span class="tag">Qualys</span>
+                <span class="tag">Patch management</span>
+                <span class="tag">Remediation</span>
               </div>
               <div class="featured__foot">
-                <span>Nov 12, 2026 · 8 min read</span>
+                <span>Nov 18, 2026 · 10 min read</span>
                 <span class="link-arrow">
                   Read note
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -174,75 +173,27 @@
               <div class="featured__ring"></div>
               <div class="featured__glyph">
                 <b>01</b>
-                <span>AppSec / CI-CD</span>
+                <span>Vulnerability / Patch</span>
               </div>
             </div>
           </a>
 
           <div class="blog-list" data-blog-list>
-            <a class="card blog-card" href="./identity-attack-paths/" data-post data-category="cloud">
+            <a class="card blog-card" href="./sccm-intune-co-management/" data-post data-category="endpoint">
               <div class="post-meta">
-                <span class="post-cat">Cloud</span>
+                <span class="post-cat">Endpoint</span>
                 <span class="sep" aria-hidden="true"></span>
-                <span>Oct 03, 2026</span>
+                <span>Oct 07, 2026</span>
               </div>
-              <h2>Mapping identity attack paths without drowning in graphs</h2>
+              <h2>SCCM and Intune co-management without the chaos</h2>
               <p>
-                A practical way to go from a tangled BloodHound graph to the three or four paths that
-                actually change the risk conversation.
+                Building SCCM from scratch while moving workloads to Intune is a sequencing problem. This
+                is the order that kept endpoints compliant.
               </p>
               <div class="tags">
-                <span class="tag">Identity</span>
-                <span class="tag">Graphs</span>
-                <span class="tag">BloodHound</span>
-              </div>
-              <div class="post-foot">
-                <span>11 min read</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </a>
-
-            <a class="card blog-card" href="./penetration-test-report/" data-post data-category="advisory">
-              <div class="post-meta">
-                <span class="post-cat">Advisory</span>
-                <span class="sep" aria-hidden="true"></span>
-                <span>Aug 19, 2026</span>
-              </div>
-              <h2>What a penetration test report should actually say</h2>
-              <p>
-                The finding is not the deliverable. A report earns its keep when an engineer can act on it
-                on Monday morning.
-              </p>
-              <div class="tags">
-                <span class="tag">Reporting</span>
-                <span class="tag">Communication</span>
-                <span class="tag">Risk</span>
-              </div>
-              <div class="post-foot">
-                <span>6 min read</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </a>
-
-            <a class="card blog-card" href="./kerberoasting-detection/" data-post data-category="detection">
-              <div class="post-meta">
-                <span class="post-cat">Detection</span>
-                <span class="sep" aria-hidden="true"></span>
-                <span>Jun 27, 2026</span>
-              </div>
-              <h2>Detecting Kerberoasting when the noise is the point</h2>
-              <p>
-                Most detections chase the request. The stronger signal is often what happens in the ten
-                minutes after it.
-              </p>
-              <div class="tags">
-                <span class="tag">Active Directory</span>
-                <span class="tag">Kerberos</span>
-                <span class="tag">Sigma</span>
+                <span class="tag">SCCM</span>
+                <span class="tag">Intune</span>
+                <span class="tag">Windows 365</span>
               </div>
               <div class="post-foot">
                 <span>9 min read</span>
@@ -252,21 +203,69 @@
               </div>
             </a>
 
-            <a class="card blog-card" href="./threat-intelligence-decisions/" data-post data-category="threat-intel">
+            <a class="card blog-card" href="./entra-id-zero-trust/" data-post data-category="cloud">
               <div class="post-meta">
-                <span class="post-cat">Threat Intel</span>
+                <span class="post-cat">Cloud</span>
                 <span class="sep" aria-hidden="true"></span>
-                <span>Apr 08, 2026</span>
+                <span>Sep 02, 2026</span>
               </div>
-              <h2>Threat intelligence is a decision, not a feed</h2>
+              <h2>Zero Trust that people can actually use</h2>
               <p>
-                A feed that never changes a priority is just expensive context. How to build intelligence
-                that earns its place in the room.
+                Conditional Access is easy to switch on and hard to get right. Start with identity
+                hygiene, then add signals, then enforce.
               </p>
               <div class="tags">
-                <span class="tag">Strategy</span>
-                <span class="tag">Prioritisation</span>
-                <span class="tag">CTI</span>
+                <span class="tag">Entra ID</span>
+                <span class="tag">Conditional Access</span>
+                <span class="tag">MFA</span>
+              </div>
+              <div class="post-foot">
+                <span>8 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./defender-xdr-sentinel/" data-post data-category="detection">
+              <div class="post-meta">
+                <span class="post-cat">Detection</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jul 14, 2026</span>
+              </div>
+              <h2>From alert fatigue to signal with Defender XDR and Sentinel</h2>
+              <p>
+                More telemetry is not more detection. A practical loop for tuning incidents, correlating
+                identity and endpoint signals, and measuring what changed.
+              </p>
+              <div class="tags">
+                <span class="tag">Defender XDR</span>
+                <span class="tag">Sentinel</span>
+                <span class="tag">Incident response</span>
+              </div>
+              <div class="post-foot">
+                <span>9 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./patch-management-process/" data-post data-category="endpoint">
+              <div class="post-meta">
+                <span class="post-cat">Endpoint</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>May 21, 2026</span>
+              </div>
+              <h2>Patch management is a process, not a button</h2>
+              <p>
+                Update rings, exceptions, and reporting matter more than the tool. What a repeatable patch
+                cycle looks like across Windows endpoints and servers.
+              </p>
+              <div class="tags">
+                <span class="tag">Patch management</span>
+                <span class="tag">Windows</span>
+                <span class="tag">Compliance</span>
               </div>
               <div class="post-foot">
                 <span>7 min read</span>
@@ -280,12 +279,12 @@
               <div class="post-meta">
                 <span class="post-cat">Career</span>
                 <span class="sep" aria-hidden="true"></span>
-                <span>Jan 22, 2026</span>
+                <span>Mar 09, 2026</span>
               </div>
               <h2>The case for fewer, better security tools</h2>
               <p>
-                Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security
-                team faster and harder to ignore.
+                Tool sprawl is usually an ownership problem. A shorter stack can make a security team
+                faster and easier to trust.
               </p>
               <div class="tags">
                 <span class="tag">Security program</span>
@@ -293,7 +292,7 @@
                 <span class="tag">Teams</span>
               </div>
               <div class="post-foot">
-                <span>5 min read</span>
+                <span>6 min read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -314,16 +313,16 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="../home/" aria-label="Maya Chen — home">
-              <span class="brand-mark" aria-hidden="true">MC</span>
+            <a class="brand" href="../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
               <span class="brand-text">
-                <span class="brand-name">Maya Chen</span>
-                <span class="brand-role">Offensive Security</span>
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
               </span>
             </a>
             <p>
-              Offensive security, cloud identity, and clear risk communication for teams that need to
-              trust their systems.
+              Microsoft cloud, endpoint security, and vulnerability management — with a focus on controls
+              that hold up in day-to-day operations.
             </p>
           </div>
           <div class="footer-col">
@@ -338,15 +337,15 @@
           <div class="footer-col">
             <h3>Elsewhere</h3>
             <div class="footer-links">
-              <a href="mailto:hello@mayachen.security">Email</a>
-              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
               <a href="../blog/">Field notes</a>
             </div>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
           <span>Berlin, Germany · <a href="#top">Back to top</a></span>
         </div>
       </div>

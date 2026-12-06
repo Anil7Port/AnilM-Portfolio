@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From alert fatigue to signal with Defender XDR and Sentinel — Anil Mulagulla</title>
+    <meta name="description" content="More telemetry is not more detection. A practical loop for tuning incidents, correlating identity and endpoint signals, and measuring what changed." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="From alert fatigue to signal with Defender XDR and Sentinel — Anil Mulagulla" />
+    <meta property="og:description" content="More telemetry is not more detection. A practical loop for tuning incidents, correlating identity and endpoint signals, and measuring what changed." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span class="brand-text">
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Detection</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Jul 14, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>9 min read</span>
+            </div>
+            <h1 class="article-title">From alert fatigue to signal with Defender XDR and Sentinel</h1>
+            <p class="article-standfirst">More telemetry is not more detection. A practical loop for tuning incidents, correlating identity and endpoint signals, and measuring what changed.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div class="byline-copy">
+                <strong>Anil Mulagulla</strong>
+                <span>Cybersecurity Specialist</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Most teams do not have a detection problem. They have an attention problem. Defender XDR and Sentinel will happily produce more alerts than any group of people can read, and adding another connector rarely makes the queue easier to trust. The work that changes things is slower and less visible: deciding what an incident actually is, correlating the right signals, and removing the rules that never lead anywhere.</p>
+<p>I have spent most of my time on the defender side of Microsoft 365 and Azure, and the pattern repeats: the gap is usually in how the team decides what deserves a response.</p>
+
+<h2 id="the-alert-is-not-the-incident">The alert is not the incident</h2>
+<p>An alert is a sensor saying it saw something. An incident is a claim about what happened, who it affects, and what should happen next. Defender XDR groups related alerts into incidents for exactly this reason, but the grouping is only useful if someone reviews whether the story makes sense.</p>
+<p>A suspicious sign-in and a blocked PowerShell command on the same laptop may be one story or two unrelated events. Treating every grouped incident as confirmed activity teaches analysts to close first and think later. Treating none of them as related wastes the context the platform has already assembled.</p>
+<p>The useful habit is to write a one-line hypothesis before touching the console. “Someone is trying a password spray against finance” is testable. “Suspicious sign-in” is not. If the telemetry cannot confirm or reject the hypothesis, that is a detection gap worth recording.</p>
+
+<h2 id="correlate-identity-and-endpoint">Correlate identity and endpoint before you escalate</h2>
+<p>Identity is usually where an intrusion becomes visible, and the endpoint is usually where it becomes concrete. A risky sign-in from a new location matters more when the same account then opens an unusual process on a managed device. Either signal alone is often a travel day or a software update.</p>
+<p>In practice I look at four things together: the sign-in log, device timeline, application involved, and data touched. Defender for Cloud Apps helps with the SaaS side, Purview DLP with the data side, and Sentinel with the joins that span sources. The answer is the sentence you can write when they agree.</p>
+<div class="callout">
+  <span class="callout__label">Correlate, then escalate</span>
+  <p>Before you open a bridge, write down the identity, the device, the application, and the data in one sentence. If you cannot, you probably have an alert rather than an incident.</p>
+</div>
+<p>ASR rules and endpoint protection reduce the number of decisions an analyst has to make under pressure. They are not a substitute for correlation, but a blocked credential dump or a stopped Office child process gives the investigation a much cleaner starting point.</p>
+
+<h2 id="tuning-is-a-feedback-loop">Tuning is a feedback loop, not a spring clean</h2>
+<p>Most tuning projects fail because they are events. A team suppresses a few noisy rules, feels better for a month, and then the queue fills up again. Detection quality needs a small, repeating loop: review incidents that were closed as benign, find the common reason, and change the rule or the data rather than the analyst.</p>
+<p>I keep a simple log with three columns: the rule, the reason it fired, and what would have made it useful. After a few weeks the pattern is obvious. Some rules need a scope filter, some need an additional signal, and some should be retired. Retiring a rule is a legitimate outcome.</p>
+<blockquote>
+  <p>A detection you do not act on is not coverage. It is documentation of a hope.</p>
+  <cite>Working principle</cite>
+</blockquote>
+<p>Sentinel analytics rules deserve the same treatment. A scheduled query that nobody has opened in ninety days is a maintenance cost, not a control. Review the query, the entity mapping, and the incident severity together, because a well-written rule with the wrong severity still trains people to ignore it.</p>
+
+<h2 id="secure-score-is-a-starting-point">Secure score is a starting point, not the goal</h2>
+<p>Secure score is useful for finding gaps that are cheap to close: legacy authentication, missing MFA registration, weak conditional access. It is a poor definition of a mature security posture. A tenant can score well and still have no idea what happens after a phishing click.</p>
+<p>I use score improvements as a conversation starter with system owners, not as a target to maximise. The real question is which recommendation reduces a named risk on an asset we care about, with an owner who will maintain it.</p>
+
+<h2 id="measure-what-changed">Measure what changed</h2>
+<p>The number that matters is not alerts per day. It is how long it takes to reach a confident decision. Track time from incident creation to first meaningful action, the proportion of incidents closed without investigation, and how often a runbook was followed without improvisation. Power BI dashboards are fine for this as long as they show decisions rather than volume.</p>
+<ul>
+  <li>Median time from incident to a written hypothesis.</li>
+  <li>Percentage of incidents closed as benign with a recorded reason.</li>
+  <li>Rules that have not fired in ninety days, reviewed and either fixed or retired.</li>
+  <li>Runbooks that were last tested against a real incident this quarter.</li>
+</ul>
+<p>Runbooks go stale faster than people expect. A playbook that still references old group names, a retired mailbox, or a console that moved costs an analyst time. Put a review date on each one and treat overdue runbooks as a finding, not admin.</p>
+<p>The goal is not a quiet dashboard. It is a queue where most incidents deserve a look, the few that matter are easy to find, and the team can explain why.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Defender XDR</span>
+              <span class="tag">Sentinel</span>
+              <span class="tag">Detection</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <div class="author-card__copy">
+              <strong>Anil Mulagulla</strong>
+              <p>
+                Cybersecurity specialist in Berlin writing about detection, endpoint management, and the
+                practical work behind a safer estate.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Anil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../entra-id-zero-trust/">
+              <div class="post-meta">
+                <span class="post-cat">Cloud</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Feb 18, 2026</span>
+              </div>
+              <h3>Zero Trust starts with identity, not a product</h3>
+              <p>Conditional Access, MFA, and the policy work behind a calmer sign-in log.</p>
+              <div class="post-foot">
+                <span>8 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../vulnerability-reduction-program/">
+              <div class="post-meta">
+                <span class="post-cat">Vulnerability</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 30, 2026</span>
+              </div>
+              <h3>What 40,000 findings taught me about vulnerability management</h3>
+              <p>Prioritise, remediate, and prove it without chasing every scanner row.</p>
+              <div class="post-foot">
+                <span>10 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
+              <span class="brand-text">
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
+              </span>
+            </a>
+            <p>
+              Cybersecurity specialist working across Microsoft 365, Azure, Defender XDR, and vulnerability
+              management — based in Berlin.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
