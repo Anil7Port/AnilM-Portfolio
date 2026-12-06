@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field notes — Maya Chen</title>
+    <meta
+      name="description"
+      content="Essays and field notes on offensive security, cloud identity, detection engineering, threat intelligence, and the craft of communicating risk."
+    />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Field notes — Maya Chen" />
+    <meta
+      property="og:description"
+      content="Essays on offensive security, cloud identity, detection engineering, and the craft of communicating risk."
+    />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Idea,Draft,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets="section, .blog-toolbar, .results-bar, .featured, .blog-card, .empty-state, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../home/">Home</a>
+          <a class="nav-link" href="../blog/" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../home/">Home</a>
+          <a class="nav-link" href="../blog/" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section data-build-section class="page-hero wrap" aria-labelledby="blog-title">
+        <div class="page-hero__inner">
+          <p class="eyebrow">Field notes · 2024–2026</p>
+          <h1 class="page-title" id="blog-title">Notes from the edge of the <em>network.</em></h1>
+          <p class="lead">
+            Essays and field notes on offensive security, cloud identity, detection engineering, and the
+            craft of telling the truth about risk.
+          </p>
+          <div class="page-hero__meta">
+            <span>6 notes</span>
+            <span>Updated November 2026</span>
+            <span>Written between engagements</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-build-section class="wrap" aria-label="Article index">
+        <div data-blog>
+          <div class="blog-toolbar">
+            <div class="filters" role="group" aria-label="Filter notes by category">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter" type="button" data-filter="appsec" aria-pressed="false">AppSec</button>
+              <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+              <button class="filter" type="button" data-filter="advisory" aria-pressed="false">Advisory</button>
+              <button class="filter" type="button" data-filter="detection" aria-pressed="false">Detection</button>
+              <button class="filter" type="button" data-filter="threat-intel" aria-pressed="false">Threat Intel</button>
+              <button class="filter" type="button" data-filter="career" aria-pressed="false">Career</button>
+            </div>
+
+            <div class="search">
+              <label class="sr-only" for="note-search">Search field notes</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" stroke-linecap="round" />
+              </svg>
+              <input
+                id="note-search"
+                type="search"
+                placeholder="Search notes…"
+                autocomplete="off"
+                data-search
+              />
+              <button class="search__clear" type="button" data-search-clear hidden aria-label="Clear search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="results-bar" role="status">
+            <span><strong data-results-count>6</strong> <span data-results-label>notes</span></span>
+            <span>Filtered by category and keyword</span>
+          </p>
+
+          <a class="featured" href="./over-permissioned-ci-cd/" data-post data-category="appsec">
+            <div class="featured__copy">
+              <span class="featured__label">Featured note</span>
+              <h2>The quiet cost of over-permissioned CI/CD</h2>
+              <p>
+                A pipeline with deploy rights is a production credential with a YAML interface. How to
+                scope it without slowing delivery — and why the usual fix is not another approval step.
+              </p>
+              <div class="tags">
+                <span class="tag">CI/CD</span>
+                <span class="tag">Cloud</span>
+                <span class="tag">Least privilege</span>
+              </div>
+              <div class="featured__foot">
+                <span>Nov 12, 2026 · 8 min read</span>
+                <span class="link-arrow">
+                  Read note
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="featured__art" aria-hidden="true">
+              <div class="featured__ring"></div>
+              <div class="featured__glyph">
+                <b>01</b>
+                <span>AppSec / CI-CD</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="blog-list" data-blog-list>
+            <a class="card blog-card" href="./identity-attack-paths/" data-post data-category="cloud">
+              <div class="post-meta">
+                <span class="post-cat">Cloud</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Oct 03, 2026</span>
+              </div>
+              <h2>Mapping identity attack paths without drowning in graphs</h2>
+              <p>
+                A practical way to go from a tangled BloodHound graph to the three or four paths that
+                actually change the risk conversation.
+              </p>
+              <div class="tags">
+                <span class="tag">Identity</span>
+                <span class="tag">Graphs</span>
+                <span class="tag">BloodHound</span>
+              </div>
+              <div class="post-foot">
+                <span>11 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./penetration-test-report/" data-post data-category="advisory">
+              <div class="post-meta">
+                <span class="post-cat">Advisory</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Aug 19, 2026</span>
+              </div>
+              <h2>What a penetration test report should actually say</h2>
+              <p>
+                The finding is not the deliverable. A report earns its keep when an engineer can act on it
+                on Monday morning.
+              </p>
+              <div class="tags">
+                <span class="tag">Reporting</span>
+                <span class="tag">Communication</span>
+                <span class="tag">Risk</span>
+              </div>
+              <div class="post-foot">
+                <span>6 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./kerberoasting-detection/" data-post data-category="detection">
+              <div class="post-meta">
+                <span class="post-cat">Detection</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jun 27, 2026</span>
+              </div>
+              <h2>Detecting Kerberoasting when the noise is the point</h2>
+              <p>
+                Most detections chase the request. The stronger signal is often what happens in the ten
+                minutes after it.
+              </p>
+              <div class="tags">
+                <span class="tag">Active Directory</span>
+                <span class="tag">Kerberos</span>
+                <span class="tag">Sigma</span>
+              </div>
+              <div class="post-foot">
+                <span>9 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./threat-intelligence-decisions/" data-post data-category="threat-intel">
+              <div class="post-meta">
+                <span class="post-cat">Threat Intel</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 08, 2026</span>
+              </div>
+              <h2>Threat intelligence is a decision, not a feed</h2>
+              <p>
+                A feed that never changes a priority is just expensive context. How to build intelligence
+                that earns its place in the room.
+              </p>
+              <div class="tags">
+                <span class="tag">Strategy</span>
+                <span class="tag">Prioritisation</span>
+                <span class="tag">CTI</span>
+              </div>
+              <div class="post-foot">
+                <span>7 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+
+            <a class="card blog-card" href="./fewer-better-security-tools/" data-post data-category="career">
+              <div class="post-meta">
+                <span class="post-cat">Career</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jan 22, 2026</span>
+              </div>
+              <h2>The case for fewer, better security tools</h2>
+              <p>
+                Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security
+                team faster and harder to ignore.
+              </p>
+              <div class="tags">
+                <span class="tag">Security program</span>
+                <span class="tag">Focus</span>
+                <span class="tag">Teams</span>
+              </div>
+              <div class="post-foot">
+                <span>5 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <div class="empty-state" data-empty hidden>
+            <h2>No notes match that search.</h2>
+            <p>Try a different keyword or reset the filters.</p>
+            <button class="btn" type="button" data-reset>Reset filters</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../home/">Home</a>
+              <a href="../blog/">Field notes</a>
+              <a href="../about/">About</a>
+              <a href="../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../blog/">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The case for fewer, better security tools — Maya Chen</title>
+    <meta name="description" content="Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The case for fewer, better security tools — Maya Chen" />
+    <meta property="og:description" content="Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Career</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Jan 22, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>5 min read</span>
+            </div>
+            <h1 class="article-title">The case for fewer, better security tools</h1>
+            <p class="article-standfirst">Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">MC</span>
+              <div class="byline-copy">
+                <strong>Maya Chen</strong>
+                <span>Senior offensive security engineer</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Early in my career, I thought a mature security team was one with a tool for every problem. Then I watched a team of six people maintain fourteen platforms, each with its own dashboard, identity integration, and weekly export that nobody read. They were not short of visibility. They were short of attention.</p>
+<p>Tool sprawl rarely starts as a strategy. It starts when a team lacks ownership of a problem and buys something to make the problem visible instead. The purchase is reasonable at the time. Five years later, the organisation has five ways to detect the same thing and no clear answer about which one anyone trusts.</p>
+
+<h2 id="what-sprawl-actually-costs">What sprawl actually costs</h2>
+<p>The licence fee is the smallest part. Every tool adds an integration to maintain, a data source to reconcile, and a set of exceptions that only one person understands. Analysts switch contexts between consoles that disagree with each other, and the team's informal knowledge lives in the gaps between them.</p>
+<p>There is an opportunity cost too. Time spent tuning three overlapping scanners is time not spent with the engineers who own the systems. I have never seen a team get faster by adding a dashboard. I have seen many get faster by deleting one.</p>
+
+<h2 id="consolidation-is-an-ownership-exercise">Consolidation is an ownership exercise</h2>
+<p>Before comparing products, write down the question each tool is meant to answer and the person who owns that question. If two tools answer the same question, you have a decision to make, not a feature comparison to finish. If nobody owns the question, you may not need the answer.</p>
+<div class="callout">
+  <span class="callout__label">Buy the workflow, not the dashboard</span>
+  <p>Choose the tool that fits how the team investigates and hands off work. A pretty console that produces another queue is a cost, not a capability.</p>
+</div>
+<p>The most useful consolidation exercise I ran started with a whiteboard of every alert source and the action each one produced. About a third produced no action at all. Another third produced the same action as a different source. We did not need a new platform. We needed permission to stop collecting.</p>
+
+<h2 id="metrics-that-change-behaviour">Metrics that change behaviour</h2>
+<p>Once the stack is shorter, pick measures that reward flow rather than volume. Time from alert to a decision. Number of findings that reach a fix. Percentage of investigations that start with a trusted source. These are not perfect measures, but they push the team toward outcomes instead of activity.</p>
+<ul>
+  <li>Count the sources an analyst opens during a typical investigation. Fewer is usually better.</li>
+  <li>Track how many exceptions exist and who last reviewed them.</li>
+  <li>Ask engineers which security tool they actually use. Their answer is more honest than an adoption report.</li>
+</ul>
+
+<h2 id="the-exception-that-proves-the-rule">The exception that proves the rule</h2>
+<p>Some tools earn their place by doing one thing nobody else does well. Keep them. The goal is not an arbitrary number or a single platform that claims to cover everything. It is a stack where every component has an owner, a question it answers, and a path from its output to a decision. If a specialist tool meets those tests, three overlapping generalists are not a reason to remove it.</p>
+<p>Be honest about the transition, too. Consolidation usually means migration work, lost history, and a period where two systems run in parallel. Budget for that time rather than pretending the saving starts on day one. A six-month plan that people believe is worth more than a quarter of cost-cutting that leaves the team with another half-configured console.</p>
+
+<blockquote>
+  <p>A smaller stack does not mean less security. It means fewer places for a decision to get lost.</p>
+  <cite>Working principle</cite>
+</blockquote>
+
+<h2 id="saying-no-well">Saying no well</h2>
+<p>The hardest part is not technical. It is telling a vendor, a manager, or a well-meaning colleague that their tool does not earn its place. Do it with evidence. Show the decision log, the overlapping coverage, and the time the team spends maintaining the gaps. Then offer the alternative: one fewer integration, one clearer owner, and a little more time with the engineers who ship the code.</p>
+<p>Security teams are judged by what they make possible, not by what they own. A shorter stack makes it easier to see the work, and easier for the rest of the business to see the value.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Security program</span>
+              <span class="tag">Focus</span>
+              <span class="tag">Teams</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="author-card__copy">
+              <strong>Maya Chen</strong>
+              <p>
+                Senior offensive security engineer writing about cloud identity, detection, and the work
+                behind the report.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Maya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../threat-intelligence-decisions/">
+              <div class="post-meta">
+                <span class="post-cat">Threat Intel</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 08, 2026</span>
+              </div>
+              <h3>Threat intelligence is a decision, not a feed</h3>
+              <p>A feed that never changes a priority is just expensive context.</p>
+              <div class="post-foot">
+                <span>7 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../over-permissioned-ci-cd/">
+              <div class="post-meta">
+                <span class="post-cat">AppSec</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Nov 12, 2026</span>
+              </div>
+              <h3>The quiet cost of over-permissioned CI/CD</h3>
+              <p>A pipeline with deploy rights is a production credential with a YAML interface.</p>
+              <div class="post-foot">
+                <span>8 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

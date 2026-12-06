@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maya Chen — Offensive Security Engineer</title>
+    <meta
+      name="description"
+      content="Maya Chen is a senior offensive security engineer working across cloud identity, application security, and adversary simulation. Selected work, field notes, and credentials."
+    />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maya Chen — Offensive Security Engineer" />
+    <meta
+      property="og:description"
+      content="I find the cracks before attackers do. Offensive security, cloud identity, and clear risk communication."
+    />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Build Crew: loaded in <head>, without defer, so marked parts hide before first paint. -->
+    <script
+      src="../assets/build-crew-sections.js"
+      data-agents="5"
+      data-names="Scope,Recon,Access,Report,Remediate"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#7b4b3a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets="section, .stats, .stat, .card, .credential, .recognition li, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../home/" aria-current="page">Home</a>
+          <a class="nav-link" href="../blog/">Field notes</a>
+          <a class="nav-link" href="../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../home/" aria-current="page">Home</a>
+          <a class="nav-link" href="../blog/">Field notes</a>
+          <a class="nav-link" href="../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section data-build-section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Maya Chen — Senior offensive security engineer</p>
+            <h1 class="hero-title" id="hero-title">
+              I find the cracks <em>before</em> attackers do.
+            </h1>
+            <p class="lead">
+              Eight years spent testing cloud platforms, identity systems, and the applications people
+              actually use. I turn complex attack paths into clear, fixable risk — before someone else
+              finds them first.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#work">
+                Explore selected work
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn" href="../blog/">Read field notes</a>
+            </div>
+            <div class="hero-meta">
+              <span>Available for select work · Q1 2027</span>
+              <span>Berlin · Remote</span>
+              <span>OSCP · OSWE · CISSP</span>
+            </div>
+          </div>
+
+          <div class="signal-card" aria-label="Illustrative identity attack path">
+            <div class="signal-top">
+              <span>Case 024 · Identity</span>
+              <span class="signal-live"><span class="status-dot" aria-hidden="true"></span>Live map</span>
+            </div>
+            <div class="signal-body">
+              <span class="signal-badge">Critical path</span>
+              <svg
+                class="signal-svg"
+                viewBox="0 0 520 360"
+                role="img"
+                aria-label="A network graph showing an attack path from the internet through an edge service and identity provider to sensitive data and admin access."
+              >
+                <path class="edge" d="M72 78 166 112" />
+                <path class="edge" d="M178 123 289 170" />
+                <path class="edge edge--path" d="M311 171 428 113" />
+                <path class="edge edge--path" d="M307 187 420 276" />
+                <path class="edge" d="M170 125 166 266" />
+                <path class="edge" d="M172 270 293 186" />
+                <path class="edge" d="M434 114 427 275" />
+
+                <g>
+                  <circle class="node-core" cx="66" cy="72" r="5" />
+                  <text class="node-label" x="66" y="92" text-anchor="middle">Internet</text>
+                </g>
+                <g>
+                  <circle class="node-core" cx="172" cy="118" r="6" />
+                  <text class="node-label" x="172" y="140" text-anchor="middle">Edge</text>
+                </g>
+                <g>
+                  <circle class="pulse-ring" cx="300" cy="176" r="19" />
+                  <circle class="node-core node-core--accent" cx="300" cy="176" r="10" />
+                  <text class="node-label node-label--accent" x="300" y="204" text-anchor="middle">Identity</text>
+                </g>
+                <g>
+                  <circle class="node-core" cx="434" cy="108" r="6" />
+                  <text class="node-label" x="434" y="130" text-anchor="middle">Data</text>
+                </g>
+                <g>
+                  <circle class="node-core" cx="166" cy="272" r="5" />
+                  <text class="node-label" x="166" y="294" text-anchor="middle">CI/CD</text>
+                </g>
+                <g>
+                  <circle class="node-core" cx="426" cy="282" r="7" />
+                  <text class="node-label" x="426" y="304" text-anchor="middle">Admin</text>
+                </g>
+
+                <text class="node-label" x="231" y="146" text-anchor="middle" opacity="0.72">OIDC</text>
+                <text class="node-label" x="374" y="136" text-anchor="middle" opacity="0.72">AssumeRole</text>
+              </svg>
+            </div>
+            <div class="signal-foot">
+              <div class="signal-stat"><b>04</b><span>Path hops</span></div>
+              <div class="signal-stat"><b>02</b><span>Critical findings</span></div>
+              <div class="signal-stat"><b>12</b><span>Days on site</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><b>08</b><span>Years in security</span></div>
+          <div class="stat"><b>60+</b><span>Assessments delivered</span></div>
+          <div class="stat"><b>03</b><span>CVEs credited</span></div>
+          <div class="stat"><b>04</b><span>Active certifications</span></div>
+        </div>
+      </div>
+
+      <section data-build-section class="section wrap" aria-labelledby="focus-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">01 / Focus</p>
+            <h2 class="section-title" id="focus-title">Depth where it <em>matters.</em></h2>
+          </div>
+          <p>
+            Most breaches are not exotic. They are ordinary permissions, forgotten paths, and
+            assumptions that were never tested. I work where those failures concentrate.
+          </p>
+        </div>
+
+        <div class="focus-grid">
+          <article class="card focus-card">
+            <div class="focus-card__top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="7" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="card-index">01</span>
+            </div>
+            <h3>Offensive security</h3>
+            <p>
+              Adversary simulation and penetration testing that answer the question leadership is
+              actually asking: what could happen, and what should we fix first?
+            </p>
+            <div class="focus-card__foot">
+              <span class="tag">Red team</span>
+              <span class="tag">Web &amp; API</span>
+            </div>
+          </article>
+
+          <article class="card focus-card">
+            <div class="focus-card__top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18Z" stroke-linejoin="round" />
+                  <path d="M9 14h6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="card-index">02</span>
+            </div>
+            <h3>Cloud &amp; identity</h3>
+            <p>
+              AWS, Azure, Entra ID, and Kubernetes. I map the paths that turn a single misconfiguration
+              into an incident — then help close them for good.
+            </p>
+            <div class="focus-card__foot">
+              <span class="tag">AWS</span>
+              <span class="tag">Azure</span>
+              <span class="tag">Kubernetes</span>
+            </div>
+          </article>
+
+          <article class="card focus-card">
+            <div class="focus-card__top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="m7 9 3 3-3 3M13 15h4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="card-index">03</span>
+            </div>
+            <h3>Security research</h3>
+            <p>
+              Vulnerability research, tooling, and responsible disclosure. I publish the parts that
+              make defenders better, not just the parts that make headlines.
+            </p>
+            <div class="focus-card__foot">
+              <span class="tag">Research</span>
+              <span class="tag">Tooling</span>
+              <span class="tag">Disclosure</span>
+            </div>
+          </article>
+
+          <article class="card focus-card">
+            <div class="focus-card__top">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="card-index">04</span>
+            </div>
+            <h3>Advisory</h3>
+            <p>
+              Threat modeling, remediation roadmaps, and executive readouts. Findings are only useful
+              when a team can act on them on Monday morning.
+            </p>
+            <div class="focus-card__foot">
+              <span class="tag">Threat modeling</span>
+              <span class="tag">Roadmaps</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section data-build-section class="section wrap" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">02 / Selected work</p>
+            <h2 class="section-title" id="work-title">Evidence over <em>theatre.</em></h2>
+          </div>
+          <p>
+            A selection of recent engagements. Client names are withheld; the outcomes are not. Full
+            case studies are available under NDA.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <article class="card project-card">
+            <div class="project-top">
+              <span class="project-index">01</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>The identity path</h3>
+            <p>
+              A cloud identity assessment for a European fintech. We mapped fourteen privilege-escalation
+              paths across AWS and Entra ID, then rebuilt the standing-access model around just-in-time
+              roles.
+            </p>
+            <div class="tags">
+              <span class="tag">AWS</span>
+              <span class="tag">Entra ID</span>
+              <span class="tag">BloodHound</span>
+            </div>
+            <div class="project-outcome">
+              <div class="project-metric"><b>72%</b><span>Less standing admin</span></div>
+              <a class="link-arrow" href="mailto:hello@mayachen.security?subject=Brief%20request%20%E2%80%94%20The%20identity%20path">
+                Request brief
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-top">
+              <span class="project-index">02</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>Signal in the noise</h3>
+            <p>
+              Detection engineering for a healthcare group. Mapped 38 ATT&amp;CK techniques to existing
+              telemetry, retired noisy rules, and cut mean triage time without adding another tool.
+            </p>
+            <div class="tags">
+              <span class="tag">Splunk</span>
+              <span class="tag">Sigma</span>
+              <span class="tag">ATT&amp;CK</span>
+            </div>
+            <div class="project-outcome">
+              <div class="project-metric"><b>41%</b><span>Faster triage</span></div>
+              <a class="link-arrow" href="mailto:hello@mayachen.security?subject=Brief%20request%20%E2%80%94%20Signal%20in%20the%20noise">
+                Request brief
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-top">
+              <span class="project-index">03</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>Break the build</h3>
+            <p>
+              A supply-chain review of a developer platform's CI/CD pipeline. Six critical issues, a new
+              set of guardrails, and a threat model the platform team still uses.
+            </p>
+            <div class="tags">
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">SLSA</span>
+            </div>
+            <div class="project-outcome">
+              <div class="project-metric"><b>06</b><span>Critical issues closed</span></div>
+              <a class="link-arrow" href="mailto:hello@mayachen.security?subject=Brief%20request%20%E2%80%94%20Break%20the%20build">
+                Request brief
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="note-line">Client details anonymised · References available on request</p>
+      </section>
+
+      <section data-build-section class="section wrap" aria-labelledby="writing-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">03 / Field notes</p>
+            <h2 class="section-title" id="writing-title">Thinking in <em>public.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <p>
+              Essays on offensive security, cloud identity, and the craft of communicating risk. No hot
+              takes; just what held up in practice.
+            </p>
+            <a class="link-arrow" href="../blog/">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="post-grid">
+          <a class="card post-card" href="../blog/over-permissioned-ci-cd/">
+            <div class="post-meta">
+              <span class="post-cat">AppSec</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Nov 12, 2026</span>
+            </div>
+            <h3>The quiet cost of over-permissioned CI/CD</h3>
+            <p>
+              A pipeline with deploy rights is a production credential with a YAML interface. How to scope
+              it without slowing delivery.
+            </p>
+            <div class="post-foot">
+              <span>8 min read</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </a>
+
+          <a class="card post-card" href="../blog/identity-attack-paths/">
+            <div class="post-meta">
+              <span class="post-cat">Cloud</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Oct 03, 2026</span>
+            </div>
+            <h3>Mapping identity attack paths without drowning in graphs</h3>
+            <p>
+              BloodHound gives you a map. The hard part is deciding which roads matter, which are noise,
+              and what to fix first.
+            </p>
+            <div class="post-foot">
+              <span>11 min read</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </a>
+
+          <a class="card post-card" href="../blog/penetration-test-report/">
+            <div class="post-meta">
+              <span class="post-cat">Advisory</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Aug 19, 2026</span>
+            </div>
+            <h3>What a penetration test report should actually say</h3>
+            <p>
+              The finding is not the deliverable. A report earns its keep when an engineer can act on it
+              on Monday morning.
+            </p>
+            <div class="post-foot">
+              <span>6 min read</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section data-build-section class="section wrap" aria-labelledby="credentials-title">
+        <div class="credentials">
+          <div>
+            <p class="section-index">04 / Credentials</p>
+            <h2 class="section-title" id="credentials-title">Verified, not <em>decorative.</em></h2>
+            <p class="credentials__intro">
+              Certifications are a floor, not a ceiling. These are the ones I maintain, alongside the
+              work that keeps them honest.
+            </p>
+            <div class="recognition">
+              <h3>Recognition</h3>
+              <ul>
+                <li>
+                  <b>CVE-2025-28417</b>
+                  <span>Authentication bypass in an open-source identity proxy</span>
+                </li>
+                <li>
+                  <b>Black Hat Europe · 2025</b>
+                  <span>Arsenal presenter — identity attack-path tooling</span>
+                </li>
+                <li>
+                  <b>SANS Community Night · 2024</b>
+                  <span>Speaker — detecting cloud privilege escalation</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="credential-list" aria-label="Certifications">
+            <div class="credential">
+              <div>
+                <div class="credential__name">OSCP</div>
+                <div class="credential__issuer">Offensive Security Certified Professional</div>
+              </div>
+              <div class="credential__meta">
+                <span>OffSec · 2019</span>
+                <span class="verified">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            </div>
+            <div class="credential">
+              <div>
+                <div class="credential__name">OSWE</div>
+                <div class="credential__issuer">Offensive Security Web Expert</div>
+              </div>
+              <div class="credential__meta">
+                <span>OffSec · 2021</span>
+                <span class="verified">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            </div>
+            <div class="credential">
+              <div>
+                <div class="credential__name">CISSP</div>
+                <div class="credential__issuer">Certified Information Systems Security Professional</div>
+              </div>
+              <div class="credential__meta">
+                <span>ISC² · 2023</span>
+                <span class="verified">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            </div>
+            <div class="credential">
+              <div>
+                <div class="credential__name">AWS Security — Specialty</div>
+                <div class="credential__issuer">AWS Certified Security – Specialty</div>
+              </div>
+              <div class="credential__meta">
+                <span>AWS · 2024</span>
+                <span class="verified">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-build-section class="section wrap section--tight" aria-labelledby="contact-title">
+        <div class="cta">
+          <div>
+            <h2 id="contact-title">Have a system you need to <em>trust?</em></h2>
+            <p>
+              I take on a small number of engagements each quarter — penetration tests, cloud identity
+              reviews, and advisory work where clear thinking matters as much as tooling.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="mailto:hello@mayachen.security">
+                Email Maya
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a
+                class="btn"
+                href="https://www.linkedin.com/in/maya-chen-security"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Connect on LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="cta-details">
+            <div class="cta-detail">
+              <span>Availability</span>
+              <strong>Q1 2027 · two slots</strong>
+            </div>
+            <div class="cta-detail">
+              <span>Location</span>
+              <strong>Berlin · remote (CET)</strong>
+            </div>
+            <div class="cta-detail">
+              <span>Response time</span>
+              <strong>Within two business days</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../home/">Home</a>
+              <a href="../blog/">Field notes</a>
+              <a href="../about/">About</a>
+              <a href="#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../blog/">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

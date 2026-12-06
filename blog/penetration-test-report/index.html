@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What a penetration test report should actually say — Maya Chen</title>
+    <meta name="description" content="The finding is not the deliverable. A report earns its keep when an engineer can act on it on Monday morning." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What a penetration test report should actually say — Maya Chen" />
+    <meta property="og:description" content="The finding is not the deliverable. A report earns its keep when an engineer can act on it on Monday morning." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span class="brand-text">
+            <span class="brand-name">Maya Chen</span>
+            <span class="brand-role">Offensive Security</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Advisory</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Aug 19, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>6 min read</span>
+            </div>
+            <h1 class="article-title">What a penetration test report should actually say</h1>
+            <p class="article-standfirst">The finding is not the deliverable. A report earns its keep when an engineer can act on it on Monday morning.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">MC</span>
+              <div class="byline-copy">
+                <strong>Maya Chen</strong>
+                <span>Senior offensive security engineer</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>A penetration test report has at least two readers. One is an engineer who needs to change something this week. The other is a person who has to decide whether the change is worth funding. Most reports are written for a third reader — the assessor's future self — and both real readers leave disappointed.</p>
+<p>The finding is not the deliverable. A finding is evidence that something is possible. The deliverable is a decision: what to fix, in what order, by whom, and what risk remains if nobody does anything. If your report does not make that decision easier, it is an expensive attachment.</p>
+
+<h2 id="lead-with-the-decision">Lead with the decision</h2>
+<p>I write the executive summary last, but it appears first, and it is short. It says what we were asked to test, what we found in plain language, what the most likely consequence is, and what I would do in the next thirty days. No CVSS tables in the first two pages. No paragraphs explaining the methodology before the reader knows whether they should be worried.</p>
+<p>A good opening sentence sounds like this: “A compromised support account could read production payment data; the path relies on a group membership that can be removed in one change.” That sentence gives an executive the consequence and a engineer the next action. It is not dramatic, which is exactly why it works.</p>
+
+<h2 id="evidence-is-not-a-screenshot">Evidence is not a screenshot</h2>
+<p>Screenshots have their place as proof that a test ran. They are a poor way to explain a flaw. For each finding I include the precondition, the steps to reproduce, the observed result, and the reason the result matters. The precondition is the part people skip, and it is the part that decides whether the finding is real for them.</p>
+<p>A SQL injection that requires an authenticated administrator on an internal-only application is not the same problem as one on a public login form. Both may score critical in a generic calculator. Your report needs to say which one keeps the reader awake.</p>
+<div class="callout">
+  <span class="callout__label">Write the fix first</span>
+  <p>Before you describe a vulnerability, write the remediation as a sentence an engineer could act on without asking you a question. If you cannot, the finding is not ready to be reported.</p>
+</div>
+
+<h2 id="remediation-that-survives-contact">Remediation that survives contact</h2>
+<p>Generic advice — “apply least privilege”, “validate input”, “keep software updated” — is not remediation. It is a category of remediation. Useful remediation names the system, the control, and the verification step.</p>
+<ul>
+  <li>Replace the recommendation with the exact role, policy, or configuration to change.</li>
+  <li>Say who owns it, if you know. If you do not know, say that plainly — it is itself a finding.</li>
+  <li>Add a check the team can run afterwards to prove the change held.</li>
+  <li>Note what will break, and what the safe temporary mitigation is while the real fix ships.</li>
+</ul>
+<p>This is where a tester's judgement matters most. A finding that is technically elegant but operationally impossible is noise. I would rather hand a team two fixes they can ship than twelve they will argue about.</p>
+
+
+<h2 id="scope-and-limits">Say what you did not test</h2>
+<p>A report that implies exhaustive coverage is misleading. State the scope in plain language, including the systems, identities, and time window that were in play. If production was out of bounds, say so. If you tested a staging environment that differs materially from production, say how.</p>
+<p>Limitations are not an apology; they are how a reader decides how much weight to give a result. I have seen teams spend a week arguing about a finding that was never valid for the environment they actually run. A paragraph at the front of the report would have prevented it. The same applies to assumptions: if you assumed a particular network position, write it down where the executive summary can reference it.</p>
+
+<h2 id="what-to-leave-out">What to leave out</h2>
+<p>Cut the tool logos. Cut the 400-line scan output. Cut the paragraph about how the industry is changing. Cut any sentence whose removal would not change a decision. If a detail supports a claim, put it in an appendix where it can be checked, not in the narrative where it interrupts.</p>
+<blockquote>
+  <p>A report is done when the person who inherits the problem can continue without you in the room.</p>
+  <cite>Working principle</cite>
+</blockquote>
+<p>Finally, offer a short debrief. Walk through the top three findings with the people who own the systems, and listen to what they say. Half the time they will tell you a constraint that changes the priority. That conversation is the point of the exercise. The PDF is just the record of it.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Reporting</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Risk</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="author-card__copy">
+              <strong>Maya Chen</strong>
+              <p>
+                Senior offensive security engineer writing about cloud identity, detection, and the work
+                behind the report.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Maya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../threat-intelligence-decisions/">
+              <div class="post-meta">
+                <span class="post-cat">Threat Intel</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 08, 2026</span>
+              </div>
+              <h3>Threat intelligence is a decision, not a feed</h3>
+              <p>A feed that never changes a priority is just expensive context.</p>
+              <div class="post-foot">
+                <span>7 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../fewer-better-security-tools/">
+              <div class="post-meta">
+                <span class="post-cat">Career</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jan 22, 2026</span>
+              </div>
+              <h3>The case for fewer, better security tools</h3>
+              <p>A shorter stack can make a security team faster and harder to ignore.</p>
+              <div class="post-foot">
+                <span>5 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Maya Chen — home">
+              <span class="brand-mark" aria-hidden="true">MC</span>
+              <span class="brand-text">
+                <span class="brand-name">Maya Chen</span>
+                <span class="brand-role">Offensive Security</span>
+              </span>
+            </a>
+            <p>
+              Offensive security, cloud identity, and clear risk communication for teams that need to
+              trust their systems.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@mayachen.security">Email</a>
+              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
