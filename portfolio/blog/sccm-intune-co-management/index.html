@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCCM and Intune co-management without the chaos — Anil Mulagulla</title>
+    <meta name="description" content="Building SCCM from scratch while moving workloads to Intune is a sequencing problem. This is the order that kept endpoints compliant." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="SCCM and Intune co-management without the chaos — Anil Mulagulla" />
+    <meta property="og:description" content="Building SCCM from scratch while moving workloads to Intune is a sequencing problem. This is the order that kept endpoints compliant." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Inventory,Sequence,Migrate,Measure"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span class="brand-text">
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Endpoint</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>Oct 07, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>9 min read</span>
+            </div>
+            <h1 class="article-title">SCCM and Intune co-management without the chaos</h1>
+            <p class="article-standfirst">Building SCCM from scratch while moving workloads to Intune is a sequencing problem. This is the order that kept endpoints compliant.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div class="byline-copy">
+                <strong>Anil Mulagulla</strong>
+                <span>Cybersecurity Specialist</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Co-management is often drawn as two boxes and an arrow: Configuration Manager on one side, Intune on the other, and a slider in the middle. The diagram is accurate and almost useless. The hard part is not connecting the two systems. It is deciding which workload moves, in what order, and what happens to the endpoints that are halfway between them.</p>
+<p>I built SCCM from scratch while the organisation was also moving device management toward Intune. That combination is normal now, but it forces a discipline that a single-tool rollout never does. You are not just deploying a client. You are deciding, endpoint by endpoint, which system is allowed to have the final word.</p>
+
+<h2 id="why-co-management">Why co-management</h2>
+<p>The reason is rarely fashion. SCCM is very good at the things it has done for years: software distribution, task sequences, server patching, and detailed control over on-premises machines. Intune is better suited to modern endpoints, remote workers, and policy that follows the user rather than the network. Co-management lets a team use both without a flag day.</p>
+<p>It also buys time. A hard cutover from SCCM to Intune assumes every endpoint, application, and network path is ready at the same moment. Co-management lets you move the workloads that are ready and leave the rest where they are until they are.</p>
+
+<h2 id="start-with-endpoint-inventory">Start with endpoint inventory</h2>
+<p>Before touching a workload, get an honest inventory. Which devices are domain-joined, hybrid-joined, or cloud-only? Which are on the corporate network regularly, and which only appear through a VPN? Which still depend on on-premises distribution points? The answers determine what can move safely.</p>
+<p>We treated the inventory as a living artefact rather than a one-off spreadsheet. SCCM collections, Entra ID device records, and Intune enrolment data each told a slightly different story. Reconciling them exposed the devices that would have broken silently: stale records, duplicate objects, and machines that had not checked in for months.</p>
+<div class="callout">
+  <span class="callout__label">Inventory before workload</span>
+  <p>Do not move a workload until you can name the devices it affects and the owner of each group. Co-management does not remove the need for asset ownership. It makes the gaps more visible.</p>
+</div>
+
+<h2 id="move-workloads-one-at-a-time">Move workloads one at a time</h2>
+<p>The co-management slider has several workloads, and the temptation is to move them together. Resist it. Each workload has its own failure mode, and moving them in a batch makes it impossible to tell which change caused a problem.</p>
+<p>A workable order looks like this:</p>
+<ul>
+  <li>Compliance policies first, so the reporting baseline is stable before enforcement changes.</li>
+  <li>Device configuration next, starting with low-risk settings and a pilot group.</li>
+  <li>Windows Update policies after that, once update rings and deadlines are understood.</li>
+  <li>Endpoint protection and resource access only when the security team is ready to own the alerts.</li>
+  <li>Client apps last, because application packaging is usually the longest tail.</li>
+</ul>
+<p>The order is not universal, but the principle is. Move one workload, watch it for a full cycle, then move the next. A cycle means a patch window, not an afternoon.</p>
+
+<h2 id="compliance-and-update-rings">Compliance and update rings</h2>
+<p>Compliance is where co-management earns or loses trust. If SCCM and Intune disagree about whether a device is compliant, users and auditors will believe neither. We kept one source of truth for each policy area and documented which system evaluated it.</p>
+<p>Update rings were the other pressure point. Endpoints moved to Intune update rings in waves, with a pilot ring first and a broad ring after. Servers stayed on SCCM longer, because their maintenance windows and reboot tolerances are different. The goal was not to move everything quickly. It was to keep every device covered by exactly one clear update path.</p>
+
+<h2 id="autopilot-and-windows-365">Autopilot and Windows 365</h2>
+<p>New devices changed the picture. Windows Autopilot and Windows 365 Cloud PCs are cloud-first by design, so Intune is the natural owner. That makes the boundary clearer: existing domain-bound hardware can remain co-managed while new provisioning flows start in Intune.</p>
+<p>The practical rule was to avoid building a new SCCM dependency for a device that would never need one. If a Cloud PC can be provisioned, configured, and patched entirely through Intune, adding an SCCM client is complexity without a payoff.</p>
+
+<h2 id="what-to-measure">What to measure</h2>
+<p>Co-management needs a small set of measures that show whether the split is working. We tracked enrolment coverage, policy assignment success, update compliance by ring, and the number of devices with conflicting or missing assignments. Those four were enough to spot drift.</p>
+<blockquote>
+  <p>The question is not “are we co-managed?” It is “does every endpoint have one clear owner, one update path, and one compliance answer?”</p>
+  <cite>Notes from the rollout</cite>
+</blockquote>
+<p>Co-management is a transition, not a destination. The sequencing matters more than the slider position. Move slowly enough to keep coverage, and fast enough that the team does not end up maintaining two full management stacks forever.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">SCCM</span>
+              <span class="tag">Intune</span>
+              <span class="tag">Windows 365</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <div class="author-card__copy">
+              <strong>Anil Mulagulla</strong>
+              <p>
+                Cybersecurity specialist writing about Microsoft cloud, endpoint security, vulnerability
+                management, and the work of making controls stick.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Anil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../vulnerability-reduction-program/">
+              <div class="post-meta">
+                <span class="post-cat">Vulnerability</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Nov 18, 2026</span>
+              </div>
+              <h3>How we cut 40,000 vulnerabilities to 12,000</h3>
+              <p>A patch programme is an operating model, not a scanner report.</p>
+              <div class="post-foot">
+                <span>10 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../entra-id-zero-trust/">
+              <div class="post-meta">
+                <span class="post-cat">Cloud</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Sep 02, 2026</span>
+              </div>
+              <h3>Zero Trust that people can actually use</h3>
+              <p>Identity hygiene first, then signals, then enforcement.</p>
+              <div class="post-foot">
+                <span>8 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
+              <span class="brand-text">
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
+              </span>
+            </a>
+            <p>
+              Microsoft cloud, endpoint security, and vulnerability management — with a focus on controls
+              that hold up in day-to-day operations.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-# Anil M — Portfolio
+# Anil Mulagulla — Portfolio
 
 A static cybersecurity portfolio website. The site lives in [`portfolio/`](portfolio/)
 and is published automatically to GitHub Pages by the workflow in
@@ -53,9 +53,13 @@ portfolio/            the deployable static site
 cybersecurity-portfolio (1).zip  original source archive
 ```
 
-## Content note
+## Content
 
-The portfolio currently uses the sample persona **Maya Chen** and placeholder
-contact links from the supplied template. Replace those details in
-`portfolio/home/index.html`, `portfolio/about/index.html`, and the pages under
-`portfolio/blog/` before sharing the site publicly.
+The portfolio is populated from **Anil Mulagulla's CV** (`AnilMCV2026.pdf`).
+The homepage and About page cover his experience, certifications, projects,
+toolkit, and contact details. The `blog/` section contains six practical field
+notes on Microsoft cloud, endpoint security, vulnerability management, and
+detection.
+
+The CV PDF is kept in the repository as the source document. It is not linked
+from the live site.

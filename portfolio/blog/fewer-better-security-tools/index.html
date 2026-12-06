@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The case for fewer, better security tools — Maya Chen</title>
-    <meta name="description" content="Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore." />
+    <title>The case for fewer, better security tools — Anil Mulagulla</title>
+    <meta name="description" content="Tool sprawl is usually an ownership problem. A shorter stack can make a security team faster and easier to trust." />
     <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="The case for fewer, better security tools — Maya Chen" />
-    <meta property="og:description" content="Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore." />
+    <meta property="og:title" content="The case for fewer, better security tools — Anil Mulagulla" />
+    <meta property="og:description" content="Tool sprawl is usually an ownership problem. A shorter stack can make a security team faster and easier to trust." />
     <meta property="og:locale" content="en_GB" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -38,11 +38,11 @@
 
     <header class="site-header" data-header data-build-section>
       <div class="wrap header-inner">
-        <a class="brand" href="../../home/" aria-label="Maya Chen — home">
-          <span class="brand-mark" aria-hidden="true">MC</span>
+        <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
           <span class="brand-text">
-            <span class="brand-name">Maya Chen</span>
-            <span class="brand-role">Offensive Security</span>
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
           </span>
         </a>
 
@@ -50,7 +50,7 @@
           <a class="nav-link" href="../../home/">Home</a>
           <a class="nav-link" href="../" aria-current="page">Field notes</a>
           <a class="nav-link" href="../../about/">About</a>
-          <a class="btn btn--primary btn--small header-cta" href="mailto:hello@mayachen.security">
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
             Get in touch
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
@@ -80,7 +80,7 @@
           <a class="nav-link" href="../../home/">Home</a>
           <a class="nav-link" href="../" aria-current="page">Field notes</a>
           <a class="nav-link" href="../../about/">About</a>
-          <a class="btn btn--primary" href="mailto:hello@mayachen.security">Get in touch</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
         </nav>
       </div>
     </header>
@@ -98,77 +98,79 @@
             <div class="article-meta">
               <span class="post-cat">Career</span>
               <span class="sep" aria-hidden="true"></span>
-              <span>Jan 22, 2026</span>
+              <span>Mar 09, 2026</span>
               <span class="sep" aria-hidden="true"></span>
-              <span>5 min read</span>
+              <span>6 min read</span>
             </div>
             <h1 class="article-title">The case for fewer, better security tools</h1>
-            <p class="article-standfirst">Tool sprawl is often a symptom of unclear ownership. A shorter stack can make a security team faster and harder to ignore.</p>
+            <p class="article-standfirst">Tool sprawl is usually an ownership problem. A shorter stack can make a security team faster and easier to trust.</p>
             <div class="article-byline">
-              <span class="avatar" aria-hidden="true">MC</span>
+              <span class="avatar" aria-hidden="true">AM</span>
               <div class="byline-copy">
-                <strong>Maya Chen</strong>
-                <span>Senior offensive security engineer</span>
+                <strong>Anil Mulagulla</strong>
+                <span>Cybersecurity Specialist</span>
               </div>
             </div>
           </div>
         </header>
 
         <div class="article-body wrap" data-build-section>
-<p>Early in my career, I thought a mature security team was one with a tool for every problem. Then I watched a team of six people maintain fourteen platforms, each with its own dashboard, identity integration, and weekly export that nobody read. They were not short of visibility. They were short of attention.</p>
-<p>Tool sprawl rarely starts as a strategy. It starts when a team lacks ownership of a problem and buys something to make the problem visible instead. The purchase is reasonable at the time. Five years later, the organisation has five ways to detect the same thing and no clear answer about which one anyone trusts.</p>
+<p>One of the more useful things I have learned is how many tools a security team can name before it can explain what any of them decides. I have worked across vulnerability scanners, endpoint management, identity, email security, data protection, ticketing, and reporting. That exposure is valuable, but it also makes the problem obvious: every platform is reasonable on its own, and together they can still produce a team that is busy rather than effective.</p>
+<p>Tool sprawl rarely arrives as a strategy. It arrives one procurement at a time, usually to solve a problem the team cannot see clearly enough yet.</p>
 
-<h2 id="what-sprawl-actually-costs">What sprawl actually costs</h2>
-<p>The licence fee is the smallest part. Every tool adds an integration to maintain, a data source to reconcile, and a set of exceptions that only one person understands. Analysts switch contexts between consoles that disagree with each other, and the team's informal knowledge lives in the gaps between them.</p>
-<p>There is an opportunity cost too. Time spent tuning three overlapping scanners is time not spent with the engineers who own the systems. I have never seen a team get faster by adding a dashboard. I have seen many get faster by deleting one.</p>
+<h2 id="the-stack-grows-by-accident">The stack grows by accident</h2>
+<p>A scanner is bought for compliance. A second one arrives with an acquisition or a cloud migration. Endpoint protection grows a separate console for application control, then another for mobile devices. Someone adds a SIEM, a SOAR layer, and a threat-intelligence feed because each fills a gap the previous tool left open.</p>
+<p>None of those decisions is foolish in isolation. The cost is cumulative and mostly invisible: integrations to maintain, identity mappings to fix, findings that duplicate each other, and analysts who learn which console to trust rather than which signal matters. The organisation pays for coverage it cannot use.</p>
 
-<h2 id="consolidation-is-an-ownership-exercise">Consolidation is an ownership exercise</h2>
-<p>Before comparing products, write down the question each tool is meant to answer and the person who owns that question. If two tools answer the same question, you have a decision to make, not a feature comparison to finish. If nobody owns the question, you may not need the answer.</p>
+<h2 id="start-with-outcomes">Start with outcomes</h2>
+<p>Before comparing products, list the outcomes the security function owes the business. Know which endpoints are patched. Know when an identity is compromised. Know where sensitive data sits. Know that a phishing report leads to a real response. A surprisingly small number of tools can cover those outcomes if they are integrated properly.</p>
+<p>Then map each tool to one outcome and one owner. If two tools claim the same outcome, that is a decision, not a feature comparison. If no one owns the outcome, the tool is unlikely to be used well no matter how good it is.</p>
+
+<h2 id="ownership-and-integration">Ownership and integration</h2>
+<p>Ownership is the part teams skip. A platform without an owner becomes everyone's background noise. The owner does not have to be a specialist; they need the authority to decide what the tool is for, review its exceptions, and say when it is time to retire it.</p>
 <div class="callout">
-  <span class="callout__label">Buy the workflow, not the dashboard</span>
-  <p>Choose the tool that fits how the team investigates and hands off work. A pretty console that produces another queue is a cost, not a capability.</p>
+  <span class="callout__label">One outcome, one owner, one source of truth</span>
+  <p>If two consoles disagree about the same asset, the team will spend its time reconciling instead of responding. Pick the system of record and make the other one feed it.</p>
 </div>
-<p>The most useful consolidation exercise I ran started with a whiteboard of every alert source and the action each one produced. About a third produced no action at all. Another third produced the same action as a different source. We did not need a new platform. We needed permission to stop collecting.</p>
+<p>Integration is the second test. A tool that cannot send its findings into the workflow people already use is a tab, not a capability. Defender XDR, Sentinel, Intune, Entra ID, and Purview work better together than apart, but only when the data flows and the alert ownership is clear. The same is true of Qualys, Nessus, ServiceNow, and Jira: the value is in the handoff, not the dashboard.</p>
 
-<h2 id="metrics-that-change-behaviour">Metrics that change behaviour</h2>
-<p>Once the stack is shorter, pick measures that reward flow rather than volume. Time from alert to a decision. Number of findings that reach a fix. Percentage of investigations that start with a trusted source. These are not perfect measures, but they push the team toward outcomes instead of activity.</p>
+<h2 id="the-cost-of-another-console">The cost of another console</h2>
+<p>When a new tool is proposed, I try to price the whole thing rather than the licence. The visible cost is the subscription. The real cost includes the integration work, the training, the runbook updates, the exceptions, and the attention it takes from the tools already in place.</p>
 <ul>
-  <li>Count the sources an analyst opens during a typical investigation. Fewer is usually better.</li>
-  <li>Track how many exceptions exist and who last reviewed them.</li>
-  <li>Ask engineers which security tool they actually use. Their answer is more honest than an adoption report.</li>
+  <li>Who will own it after the rollout project ends?</li>
+  <li>Which existing tool does it overlap with, and what gets retired?</li>
+  <li>Where does its output land, and who acts on it?</li>
+  <li>What will we stop doing to make room for it?</li>
 </ul>
-
-<h2 id="the-exception-that-proves-the-rule">The exception that proves the rule</h2>
-<p>Some tools earn their place by doing one thing nobody else does well. Keep them. The goal is not an arbitrary number or a single platform that claims to cover everything. It is a stack where every component has an owner, a question it answers, and a path from its output to a decision. If a specialist tool meets those tests, three overlapping generalists are not a reason to remove it.</p>
-<p>Be honest about the transition, too. Consolidation usually means migration work, lost history, and a period where two systems run in parallel. Budget for that time rather than pretending the saving starts on day one. A six-month plan that people believe is worth more than a quarter of cost-cutting that leaves the team with another half-configured console.</p>
-
+<p>If the answers are vague, the tool will probably become another source of alerts that nobody closes properly. That is not a failure of the product. It is a failure to decide.</p>
 <blockquote>
   <p>A smaller stack does not mean less security. It means fewer places for a decision to get lost.</p>
   <cite>Working principle</cite>
 </blockquote>
 
-<h2 id="saying-no-well">Saying no well</h2>
-<p>The hardest part is not technical. It is telling a vendor, a manager, or a well-meaning colleague that their tool does not earn its place. Do it with evidence. Show the decision log, the overlapping coverage, and the time the team spends maintaining the gaps. Then offer the alternative: one fewer integration, one clearer owner, and a little more time with the engineers who ship the code.</p>
-<p>Security teams are judged by what they make possible, not by what they own. A shorter stack makes it easier to see the work, and easier for the rest of the business to see the value.</p>
+<h2 id="a-smaller-stack-in-practice">A smaller stack in practice</h2>
+<p>Consolidation is rarely a single migration. It is a sequence of small retirements: turning off a duplicate scanner feed, moving a report into the system of record, deleting a dashboard nobody opens, and writing down which platform owns which question. Each step is unglamorous. Together they shorten the distance between a signal and a fix.</p>
+<p>The test I use is simple. Ask an analyst to investigate a realistic scenario and count the consoles they open. Then ask an engineer which security tool they actually contact when something looks wrong. If the answers point in different directions, the stack is too complicated for the team that has to trust it.</p>
+<p>Fewer, better tools will not fix a missing process. But they make the process visible, and visible processes are the ones that improve.</p>
         </div>
 
         <footer class="article-footer wrap" data-build-section>
           <div class="article-tags">
               <span class="tag">Security program</span>
-              <span class="tag">Focus</span>
+              <span class="tag">Tooling</span>
               <span class="tag">Teams</span>
           </div>
           <div class="author-card">
-            <span class="avatar" aria-hidden="true">MC</span>
+            <span class="avatar" aria-hidden="true">AM</span>
             <div class="author-card__copy">
-              <strong>Maya Chen</strong>
+              <strong>Anil Mulagulla</strong>
               <p>
-                Senior offensive security engineer writing about cloud identity, detection, and the work
-                behind the report.
+                Cybersecurity specialist in Berlin writing about detection, endpoint management, and the
+                practical work behind a safer estate.
               </p>
             </div>
             <a class="link-arrow" href="../../about/">
-              About Maya
+              About Anil
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                 <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
                               </svg>
@@ -193,29 +195,29 @@
           </div>
         </div>
         <div class="related-grid">
-            <a class="card blog-card" href="../threat-intelligence-decisions/">
+            <a class="card blog-card" href="../defender-xdr-sentinel/">
               <div class="post-meta">
-                <span class="post-cat">Threat Intel</span>
+                <span class="post-cat">Detection</span>
                 <span class="sep" aria-hidden="true"></span>
-                <span>Apr 08, 2026</span>
+                <span>Jul 14, 2026</span>
               </div>
-              <h3>Threat intelligence is a decision, not a feed</h3>
-              <p>A feed that never changes a priority is just expensive context.</p>
+              <h3>From alert fatigue to signal with Defender XDR and Sentinel</h3>
+              <p>Tuning incidents, correlating identity and endpoint signals, and measuring what changed.</p>
               <div class="post-foot">
-                <span>7 min read</span>
+                <span>9 min read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                   <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
               </div>
             </a>
-            <a class="card blog-card" href="../over-permissioned-ci-cd/">
+            <a class="card blog-card" href="../entra-id-zero-trust/">
               <div class="post-meta">
-                <span class="post-cat">AppSec</span>
+                <span class="post-cat">Cloud</span>
                 <span class="sep" aria-hidden="true"></span>
-                <span>Nov 12, 2026</span>
+                <span>Feb 18, 2026</span>
               </div>
-              <h3>The quiet cost of over-permissioned CI/CD</h3>
-              <p>A pipeline with deploy rights is a production credential with a YAML interface.</p>
+              <h3>Zero Trust starts with identity, not a product</h3>
+              <p>Conditional Access, MFA, and the policy work behind a calmer sign-in log.</p>
               <div class="post-foot">
                 <span>8 min read</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -231,16 +233,16 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="../../home/" aria-label="Maya Chen — home">
-              <span class="brand-mark" aria-hidden="true">MC</span>
+            <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
               <span class="brand-text">
-                <span class="brand-name">Maya Chen</span>
-                <span class="brand-role">Offensive Security</span>
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
               </span>
             </a>
             <p>
-              Offensive security, cloud identity, and clear risk communication for teams that need to
-              trust their systems.
+              Cybersecurity specialist working across Microsoft 365, Azure, Defender XDR, and vulnerability
+              management — based in Berlin.
             </p>
           </div>
           <div class="footer-col">
@@ -255,15 +257,15 @@
           <div class="footer-col">
             <h3>Elsewhere</h3>
             <div class="footer-links">
-              <a href="mailto:hello@mayachen.security">Email</a>
-              <a href="https://www.linkedin.com/in/maya-chen-security" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://github.com/mayachen-sec" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
               <a href="../">Field notes</a>
             </div>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 Maya Chen. All rights reserved.</span>
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
           <span>Berlin, Germany · <a href="#top">Back to top</a></span>
         </div>
       </div>

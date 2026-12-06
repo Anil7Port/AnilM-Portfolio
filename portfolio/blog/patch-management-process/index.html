@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patch management is a process, not a button — Anil Mulagulla</title>
+    <meta name="description" content="Update rings, exceptions, and reporting matter more than the tool. What a repeatable patch cycle looks like across Windows endpoints and servers." />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Patch management is a process, not a button — Anil Mulagulla" />
+    <meta property="og:description" content="Update rings, exceptions, and reporting matter more than the tool. What a repeatable patch cycle looks like across Windows endpoints and servers." />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../../assets/fonts/instrument-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      src="../../assets/build-crew-sections.js"
+      data-agents="4"
+      data-names="Scope,Evidence,Edit,Publish"
+      data-colors="#2f6b55,#9a5a24,#3e5f8a,#5f6b4f"
+      data-mode="sections"
+      data-speed="0.75"
+      data-safety="60000"
+      data-targets=".article-hero__inner, .article-body > h2, .article-body > p, .article-body > .callout, .article-body > blockquote, .article-body > pre, .article-body > ul, .article-footer, .related-grid .blog-card, .site-footer, .footer-col"
+    ></script>
+    <link rel="stylesheet" href="../../assets/styles.css" />
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header data-build-section>
+      <div class="wrap header-inner">
+        <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+          <span class="brand-mark" aria-hidden="true">AM</span>
+          <span class="brand-text">
+            <span class="brand-name">Anil Mulagulla</span>
+            <span class="brand-role">Cybersecurity Specialist</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary btn--small header-cta" href="mailto:anilreddy.de7@gmail.com">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="wrap" aria-label="Mobile">
+          <a class="nav-link" href="../../home/">Home</a>
+          <a class="nav-link" href="../" aria-current="page">Field notes</a>
+          <a class="nav-link" href="../../about/">About</a>
+          <a class="btn btn--primary" href="mailto:anilreddy.de7@gmail.com">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero wrap" data-build-section>
+          <div class="article-hero__inner">
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M17 7 7 17M16 17H7V8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+              All field notes
+            </a>
+            <div class="article-meta">
+              <span class="post-cat">Endpoint</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>May 21, 2026</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>7 min read</span>
+            </div>
+            <h1 class="article-title">Patch management is a process, not a button</h1>
+            <p class="article-standfirst">Update rings, exceptions, and reporting matter more than the tool. What a repeatable patch cycle looks like across Windows endpoints and servers.</p>
+            <div class="article-byline">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <div class="byline-copy">
+                <strong>Anil Mulagulla</strong>
+                <span>Cybersecurity Specialist</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-body wrap" data-build-section>
+<p>Everyone agrees patching matters, which makes it easy to talk about as if it were a setting. It is not. A patch programme is a set of promises about which devices get which updates, in what order, with what evidence, and what happens when something goes wrong. The console only executes those promises.</p>
+<p>I built SCCM from scratch and ran it alongside Intune in co-management, and the lesson was consistent: the first month is configuration, the rest is process. The teams that struggled were rarely missing a feature. They were missing a cadence and an owner.</p>
+
+<h2 id="the-tool-is-the-easy-part">The tool is the easy part</h2>
+<p>Deploying an update ring in Intune or a software update group in SCCM takes an afternoon. Deciding who is allowed to delay a patch, for how long, and who signs that off takes longer. That conversation is the actual work, and skipping it produces a technically correct deployment that quietly stops happening.</p>
+<p>Start with a simple question: what does “patched” mean here? For endpoints it might mean the monthly cumulative update installed within seven days. For servers it might mean a tested update within the maintenance window. Write the definition down before configuring anything, because reporting will be built on it.</p>
+
+<h2 id="rings-and-cadence">Rings and cadence</h2>
+<p>Rings are not bureaucracy. They are how you find a bad update before it reaches everyone. I prefer a small pilot of IT and willing volunteers, a broader early ring, and then general deployment. The exact percentages matter less than the rule that a ring must complete before the next one starts.</p>
+<p>Cadence matters just as much. A monthly cycle with a fixed change window is easier to operate than an ad hoc one, even if it occasionally feels slow. Predictability lets service owners plan around it and makes overdue devices visible rather than normal. For endpoints, update rings in Intune with a short deferral period cover most of the estate; for servers, SCCM maintenance windows do the equivalent job.</p>
+<div class="callout">
+  <span class="callout__label">A ring that never completes is not a ring</span>
+  <p>If the pilot group sits at 70% compliance for a week, stop. Find the failing devices before widening the deployment. Pushing forward hides the one problem you needed to see.</p>
+</div>
+
+<h2 id="exceptions-with-an-expiry-date">Exceptions with an expiry date</h2>
+<p>Every estate has devices that cannot take an update on schedule: medical equipment, lab instruments, a vendor-managed appliance. The failure mode is not having exceptions. It is having exceptions without dates. An exception that lives forever is an unpatched device with paperwork.</p>
+<p>Record the device or group, the reason, the compensating control, and the review date. Put it somewhere the service owner sees, not only the security team. When the date arrives, the default is to patch, not to renew.</p>
+<blockquote>
+  <p>An exception without an expiry date is a decision nobody has to defend.</p>
+  <cite>Working principle</cite>
+</blockquote>
+<p>PowerShell helps here. A scheduled script that exports exception records and flags overdue ones is not glamorous, but it keeps the list honest between audits. The same script can push deployment status into a compliance dashboard so the conversation starts from facts.</p>
+
+<h2 id="servers-are-different">Servers are different</h2>
+<p>Endpoints tolerate a reboot at the end of the day. Servers do not. Patching servers means understanding dependencies, maintenance windows, clustering, and the person who has to be awake if something fails. Treating servers as endpoints with a longer deadline is how teams get outages and then become conservative about patching everything.</p>
+<p>I separate the two workloads. Windows endpoints follow the monthly ring cycle through Intune and SCCM. Servers follow a documented window, with a pre-check for disk space, backup status, and service health, and a post-check that confirms the services came back. The checks are boring, which is the point.</p>
+
+<h2 id="reporting-that-survives-an-audit">Reporting that survives an audit</h2>
+<p>A patch report should answer three questions without a follow-up meeting: what is deployed, what is missing, and why. A single compliance percentage hides all three. I would rather show a slightly lower number with a clear breakdown than a clean number nobody can explain.</p>
+<ul>
+  <li>Coverage by ring, with the count of devices that have not reported in seven days.</li>
+  <li>Failed installs grouped by error code and affected model or OS build.</li>
+  <li>Open exceptions with owner, compensating control, and review date.</li>
+  <li>Devices that missed the last two cycles, not just the current one.</li>
+</ul>
+<p>Qualys and Nessus provide the other half of the picture. A device can report as patched in SCCM and still carry a vulnerable application that the update cycle does not cover. Closing the loop means reconciling patch compliance with vulnerability findings, then deciding whether the gap is a missing update, a missing inventory record, or a false positive.</p>
+
+<h2 id="close-the-loop">Close the loop with vulnerability data</h2>
+<p>This reconciliation is where patch management stops being an IT task and becomes a security control. I have seen a vulnerability count fall from roughly 40,000 to 12,000 largely because patching became predictable and the exceptions became visible. The tooling helped, but the change was operational: a named owner, a fixed cadence, and a report that people trusted.</p>
+<p>None of that requires a perfect stack. It requires someone to own the cycle, a definition of done, and the discipline to review the exceptions before they become permanent. The button is the easy part.</p>
+        </div>
+
+        <footer class="article-footer wrap" data-build-section>
+          <div class="article-tags">
+              <span class="tag">Patch management</span>
+              <span class="tag">Intune</span>
+              <span class="tag">SCCM</span>
+          </div>
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <div class="author-card__copy">
+              <strong>Anil Mulagulla</strong>
+              <p>
+                Cybersecurity specialist in Berlin writing about detection, endpoint management, and the
+                practical work behind a safer estate.
+              </p>
+            </div>
+            <a class="link-arrow" href="../../about/">
+              About Anil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <section data-build-section class="related wrap" aria-labelledby="related-title">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <p class="section-index">Keep reading</p>
+            <h2 class="section-title" id="related-title">More field <em>notes.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="link-arrow" href="../">
+              All field notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="related-grid">
+            <a class="card blog-card" href="../vulnerability-reduction-program/">
+              <div class="post-meta">
+                <span class="post-cat">Vulnerability</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Apr 30, 2026</span>
+              </div>
+              <h3>What 40,000 findings taught me about vulnerability management</h3>
+              <p>Prioritise, remediate, and prove it without chasing every scanner row.</p>
+              <div class="post-foot">
+                <span>10 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+            <a class="card blog-card" href="../sccm-intune-co-management/">
+              <div class="post-meta">
+                <span class="post-cat">Endpoint</span>
+                <span class="sep" aria-hidden="true"></span>
+                <span>Jun 04, 2026</span>
+              </div>
+              <h3>SCCM and Intune co-management without the turf war</h3>
+              <p>Workloads, boundaries, and the order of migration that keeps endpoints manageable.</p>
+              <div class="post-foot">
+                <span>9 min read</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                  <path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+              </div>
+            </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-build-section>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="../../home/" aria-label="Anil Mulagulla — home">
+              <span class="brand-mark" aria-hidden="true">AM</span>
+              <span class="brand-text">
+                <span class="brand-name">Anil Mulagulla</span>
+                <span class="brand-role">Cybersecurity Specialist</span>
+              </span>
+            </a>
+            <p>
+              Cybersecurity specialist working across Microsoft 365, Azure, Defender XDR, and vulnerability
+              management — based in Berlin.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <div class="footer-links">
+              <a href="../../home/">Home</a>
+              <a href="../">Field notes</a>
+              <a href="../../about/">About</a>
+              <a href="../../home/#work">Selected work</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <div class="footer-links">
+              <a href="mailto:anilreddy.de7@gmail.com">Email</a>
+              <a href="https://www.linkedin.com/in/anilreddy77/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/Anil7Port" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="../">Field notes</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Anil Mulagulla. All rights reserved.</span>
+          <span>Berlin, Germany · <a href="#top">Back to top</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
