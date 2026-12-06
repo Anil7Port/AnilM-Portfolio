@@ -24,14 +24,17 @@ Then open <http://localhost:8000/>.
 
 ## Deployment
 
-Every push to `main` triggers the GitHub Actions workflow:
+GitHub Pages is configured to publish the `gh-pages` branch. Every push to
+`main` triggers the GitHub Actions workflow, which:
 
-1. Check out the repository.
-2. Upload the contents of `portfolio/` as the Pages artifact.
-3. Deploy the artifact to GitHub Pages.
+1. Checks out the repository.
+2. Splits the `portfolio/` folder into a standalone site.
+3. Force-pushes that snapshot to the `gh-pages` branch, which GitHub Pages
+   serves.
 
 No build step or dependencies are required — the site is plain HTML, CSS, and
-JavaScript with self-hosted fonts.
+JavaScript with self-hosted fonts. Because `gh-pages` is generated from
+`portfolio/`, edit the files in `portfolio/` rather than on `gh-pages`.
 
 To deploy manually after a change, go to **Actions → Deploy portfolio to GitHub
 Pages → Run workflow**.
